@@ -1,0 +1,185 @@
+---
+// Tüm dillerdeki sayfaların tek üreticisi: ana sayfa, kart listesi, 78 kart, günün kartı, evet/hayır, açılımlar, destek.
+import Layout from '../layouts/Layout.astro';
+import CardGrid from '../components/CardGrid.astro';
+import Cta from '../components/Cta.astro';
+import Draw from '../components/Draw.astro';
+import StoreButtons from '../components/StoreButtons.astro';
+import { APP_STORE_ID, CONTENT_DATE, DELETION_URL, EMAIL, GROUPS, LANGS, POPULAR, SITE, abs, alternates, appStore, cards, extra, fill, groupOf, img, og, path, shot, t, type Lang, type PageType } from '../lib/site';
+
+export function getStaticPaths() {
+  const out: any[] = [];
+  const add = (lang: Lang, type: PageType, id?: number) => out.push({ params: { path: path(lang, type, id).replace(/^\/|\/$/g, '') || undefined }, props: { lang, type, id } });
+  for (const lang of LANGS) {
+    for (const type of ['home', 'cards', 'daily', 'yesno', 'spreads', 'support'] as PageType[]) add(lang, type);
+    for (const c of cards(lang)) add(lang, 'cards', c.id);
+  }
+  return out;
+}
+const { lang, type, id } = Astro.props as { lang: Lang; type: PageType; id?: number };
+const s = t(lang);
+const all = cards(lang);
+const url = abs(path(lang, type, id));
+const c = id === undefined ? undefined : all[id];
+const more = c && extra(lang, c.id);
+const page = c ? 'card' : type;
+const vars = c && { n: c.name, u: c.up.keywords.replace(/[.。]$/, ''), r: c.rev.keywords.replace(/[.。]$/, '') };
+const full = c && { ...vars!, n: c.en && lang === 'hi' ? `${c.name} (${c.en})` : c.name };
+const title = c ? fill(s.card.title, full!) : s[type].title;
+const description = c ? fill(s.card.desc, vars!) : s[type].desc;
+const idsOf = (g: string) => all.filter((x) => groupOf(x.id) === g).map((x) => x.id);
+const group = c && groupOf(c.id);
+const siblings = c && idsOf(group!);
+const related = c && siblings!.filter((x) => x !== c.id).sort((a, b) => Math.abs(a - c.id) - Math.abs(b - c.id)).slice(0, 6).sort((a, b) => a - b);
+
+const crumbs = [{ name: s.ui.home, path: path(lang, 'home') }];
+if (type !== 'home') crumbs.push({ name: s.nav[type], path: path(lang, type) });
+if (c) crumbs.push({ name: c.name, path: path(lang, type, c.id) });
+
+const jsonld: object[] = [];
+const ctx = { '@context': 'https://schema.org' };
+if (crumbs.length > 1) jsonld.push({ ...ctx, '@type': 'BreadcrumbList', itemListElement: crumbs.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, item: abs(x.path) })) });
+if (type === 'home') {
+  jsonld.push(
+    { ...ctx, '@type': 'WebSite', name: 'Virtual Tarot', url: `${SITE}/`, inLanguage: lang, publisher: { '@id': `${SITE}/#org` } },
+    { ...ctx, '@type': 'MobileApplication', name: 'Virtual Tarot', description, operatingSystem: 'iOS, Android', applicationCategory: 'LifestyleApplication', image: `${SITE}/images/icon.png`, screenshot: SITE + shot(lang, 1), inLanguage: [...LANGS], installUrl: appStore(), offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': `${SITE}/#org` } },
+    { ...ctx, '@type': 'FAQPage', mainEntity: s.home.faq.map(([q, a]: string[]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  );
+}
+if (c) jsonld.push({ ...ctx, '@type': 'Article', headline: title, description, image: og(c.id), inLanguage: lang, datePublished: CONTENT_DATE, dateModified: CONTENT_DATE, mainEntityOfPage: url, author: { '@id': `${SITE}/#org` }, publisher: { '@id': `${SITE}/#org` } });
+if (type === 'cards' && !c) jsonld.push({ ...ctx, '@type': 'ItemList', numberOfItems: 78, itemListElement: all.map((x) => ({ '@type': 'ListItem', position: x.id + 1, name: x.name, url: abs(path(lang, 'cards', x.id)) })) });
+
+const facts = c && ([
+  [s.ui.element, c.element], [s.ui.astrology, c.astrology], [s.ui.numerology, c.number], [s.ui.chakra, c.up.chakra], [s.ui.yesno, c.up.yesno],
+] as const).filter(([, v]) => v && v !== '-');
+const both = c && ([
+  [s.ui.symbolism, 'symbolism'], [s.ui.colors, 'colors'], [s.ui.mythology, 'mythology'], [s.ui.history, 'history'],
+] as const).filter(([, k]) => c.up[k]);
+---
+<Layout title={title} description={description} lang={lang} alts={alternates(type, id)} image={og(id)} page={page} current={type} jsonld={jsonld} ogType={c ? 'article' : 'website'}>
+  {crumbs.length > 1 && (
+    <nav class="crumbs wrap" aria-label={s.ui.home}><ol>{crumbs.map((x, i) => <li>{i < crumbs.length - 1 ? <a href={x.path}>{x.name}</a> : <span aria-current="page">{x.name}</span>}</li>)}</ol></nav>
+  )}
+
+  {type === 'home' && (
+    <main>
+      <section class="hero"><div class="wrap">
+        <div class="txt"><h1>{s.home.h1}</h1><p>{s.home.sub}</p><StoreButtons lang={lang} page="home_hero" /></div>
+        <img class="phone" src={shot(lang, 1)} alt={s.home.features[0][0]} width="480" height="1043" fetchpriority="high" />
+      </div></section>
+      <section class="b wrap"><h2>{s.home.featuresH}</h2>
+        <ul class="feats">{s.home.features.map(([h, p]: string[]) => <li><h3>{h}</h3><p>{p}</p></li>)}</ul>
+      </section>
+      <section class="b t"><div class="wrap"><ul class="links">
+        {(['daily', 'yesno', 'spreads'] as const).map((k) => <li><a href={path(lang, k)}><strong>{s[k].h1}</strong>{s[k].desc}</a></li>)}
+      </ul></div></section>
+      <section class="b wrap"><h2>{s.home.popularH}</h2><CardGrid lang={lang} ids={POPULAR} /><p><a href={path(lang, 'cards')}>{s.ui.allCards}</a></p></section>
+      <section class="b t"><div class="wrap"><h2>{s.ui.shots}</h2>
+        <div class="shots" tabindex="0" role="group" aria-label={s.ui.shots}>{[2, 3, 4, 5, 6].map((n) => <img src={shot(lang, n)} alt={s.home.features[n - 1][0]} width="480" height="1043" loading="lazy" />)}</div>
+      </div></section>
+      <section class="b wrap faq"><h2>{s.home.faqH}</h2>{s.home.faq.map(([q, a]: string[]) => <details><summary>{q}</summary><p>{a}</p></details>)}</section>
+      <div class="wrap"><Cta lang={lang} page="home_end" title={s.cta[0]} text={s.cta[1]} n={2} /></div>
+    </main>
+  )}
+
+  {type === 'cards' && !c && (
+    <main class="wrap">
+      <h1 style="margin-top:.6em">{s.cards.h1}</h1><p class="lead">{s.cards.intro}</p>
+      <ul class="jump">{GROUPS.map((g) => <li><a href={`#${g}`}>{s.groups[g][0]}</a></li>)}</ul>
+      {GROUPS.map((g, i) => (
+        <><section id={g} style="padding-top:2.25rem"><h2>{s.groups[g][0]}</h2><p>{s.groups[g][1]}</p><CardGrid lang={lang} ids={idsOf(g)} /></section>
+        {i === 0 && <Cta lang={lang} page="cards" title={s.cta[0]} text={s.cta[1]} n={6} />}</>
+      ))}
+    </main>
+  )}
+
+  {c && (
+    <main class="wrap">
+      <div class="cardpage">
+        <div class="side">
+          <img src={img(c.id)} alt={c.en ? `${c.name} (${c.en})` : c.name} width="385" height="660" fetchpriority="high" />
+          <dl class="facts" aria-label={s.ui.quick}>{facts!.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        </div>
+        <article class="main">
+          <h1>{fill(s.card.h1, vars!)}</h1>
+          <p class="lead"><a href={`${path(lang, 'cards')}#${group}`}>{s.groups[group!][0]}</a>{c.en && <> · <span lang="en" dir="ltr">{c.en}</span></>}{c.aka && <> · {s.ui.aka}: {c.aka}</>}</p>
+
+          <h2>{fill(s.card.up, vars!)}</h2>
+          <p class="kw">{c.up.keywords}</p>
+          <p><strong>{s.ui.lesson}:</strong> {c.up.lesson}</p>
+          {more && <><h3>{s.ui.love}</h3><p>{more[0]}</p><h3>{s.ui.career}</h3><p>{more[1]}</p></>}
+          <h3>{s.nav.daily}</h3><p>{c.up.day}</p>
+          <p class="quote">{c.up.affirmation}</p>
+
+          <h2>{fill(s.card.rev, vars!)}</h2>
+          <p class="kw">{c.rev.keywords}</p>
+          <p><strong>{s.ui.lesson}:</strong> {c.rev.lesson}</p>
+          <h3>{s.nav.daily}</h3><p>{c.rev.day}</p>
+          <p class="quote">{c.rev.affirmation}</p>
+
+          <h2>{fill(s.card.yn, vars!)}</h2>
+          <p>{fill(s.card.ynText, { u: c.up.yesno, r: c.rev.yesno })} <a href={path(lang, 'yesno')}>{s.yesno.h1}</a></p>
+
+          <h2>{s.card.sym}</h2>
+          <h3>{s.ui.imagery}</h3><p>{c.imagery}</p>
+          <div class="tbl"><table><thead><tr><td></td><th scope="col">{s.ui.upright}</th><th scope="col">{s.ui.reversed}</th></tr></thead>
+            <tbody>{both!.map(([label, k]) => <tr><th scope="row">{label}</th><td>{c.up[k]}</td><td>{c.rev[k]}</td></tr>)}</tbody></table></div>
+          <h3>{s.ui.numerology}: {c.number}</h3><p>{c.numerology}</p>
+          <h3>{s.ui.meditation}</h3><p>{c.up.meditation}</p>
+        </article>
+      </div>
+      <Cta lang={lang} page="card" title={fill(s.cardCta[0], vars!)} text={s.cardCta[1]} n={1} />
+      <h2>{s.ui.related}</h2><CardGrid lang={lang} ids={related!} />
+      <nav class="pn" aria-label={s.nav.cards}>
+        <a href={path(lang, 'cards', (c.id + 77) % 78)} rel="prev"><small>{s.ui.prev}</small>{all[(c.id + 77) % 78].name}</a>
+        <a href={path(lang, 'cards', (c.id + 1) % 78)} rel="next"><small>{s.ui.next}</small>{all[(c.id + 1) % 78].name}</a>
+      </nav>
+    </main>
+  )}
+
+  {type === 'daily' && (
+    <main class="wrap">
+      <h1 style="margin-top:.6em">{s.daily.h1}</h1><p class="lead">{s.daily.intro}</p>
+      <Draw lang={lang} mode="daily" />
+      <h2>{s.daily.howH}</h2><ol>{s.daily.how.map((x: string) => <li>{x}</li>)}</ol>
+      <Cta lang={lang} page="daily" title={s.cta[0]} text={s.cta[1]} n={1} />
+      <h2>{s.home.popularH}</h2><CardGrid lang={lang} ids={POPULAR} />
+    </main>
+  )}
+
+  {type === 'yesno' && (
+    <main class="wrap">
+      <h1 style="margin-top:.6em">{s.yesno.h1}</h1><p class="lead">{s.yesno.intro}</p>
+      <Draw lang={lang} mode="yesno" />
+      <h2>{s.yesno.tableH}</h2><p>{s.yesno.tableP}</p>
+      {GROUPS.map((g) => (
+        <div class="tbl"><table><thead><tr><th scope="col">{s.groups[g][0]}</th><th scope="col">{s.ui.upright}</th><th scope="col">{s.ui.reversed}</th></tr></thead>
+          <tbody>{idsOf(g).map((i) => <tr><td><a href={path(lang, 'cards', i)}>{all[i].name}</a></td><td>{all[i].up.yesno}</td><td>{all[i].rev.yesno}</td></tr>)}</tbody></table><br /></div>
+      ))}
+      <Cta lang={lang} page="yesno" title={s.cta[0]} text={s.cta[1]} n={3} />
+    </main>
+  )}
+
+  {type === 'spreads' && (
+    <main class="wrap">
+      <h1 style="margin-top:.6em">{s.spreads.h1}</h1><p class="lead">{s.spreads.intro}</p>
+      {s.spreads.items.map(([name, n, text, pos]: [string, number, string, string[]]) => (
+        <section class="spread"><h2>{name}</h2><p class="n">{s.spreads.cardsWord}: {n}</p><p>{text}</p>{pos.length > 1 ? <ol>{pos.map((p) => <li>{p}</li>)}</ol> : <p>{pos[0]}</p>}</section>
+      ))}
+      <Cta lang={lang} page="spreads" title={s.cta[0]} text={s.cta[1]} n={5} />
+      <p><a href={path(lang, 'cards')}>{s.ui.allCards}</a></p>
+    </main>
+  )}
+
+  {type === 'support' && (
+    <main class="wrap prose">
+      <h1>{s.support.h1}</h1><p>{s.support.p}</p>
+      <p class="mail"><a href={`mailto:${EMAIL}?subject=Virtual%20Tarot%20Support%20(${lang})`}>{EMAIL}</a></p><p>{s.support.hint}</p>
+      <h2>{s.support.cancelH}</h2><p>{s.support.cancelP}</p>
+      <ul><li>{s.support.ios} <a href="https://support.apple.com/118428">{s.support.guide}</a></li><li>{s.support.android} <a href="https://support.google.com/googleplay/answer/7018481">{s.support.guide}</a></li></ul>
+      <h2>{s.support.restoreH}</h2><p>{s.support.restoreP}</p>
+      <h2>{s.support.deleteH}</h2><p>{s.support.deleteP} <a href={DELETION_URL}>{s.support.deleteLink}</a></p>
+      <StoreButtons lang={lang} page="support" />
+    </main>
+  )}
+</Layout>

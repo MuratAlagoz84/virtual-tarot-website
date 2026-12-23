@@ -1,46 +1,21 @@
-# Astro Starter Kit: Basics
+# virtualtarotapp.com
 
-```sh
-npm create astro@latest -- --template basics
-```
+Astro ile üretilen statik site, Vercel'de yayınlanır. Amacı arama trafiğini Virtual Tarot uygulamasına yönlendirmek ve destek/yasal sayfaları barındırmak.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+| Komut | İş |
+| --- | --- |
+| `npm run dev` | Yerelde çalıştır |
+| `npm run build` | `dist/` üret |
+| `npm run check` | Kırık link, hreflang, canonical, başlık, sitemap denetimi (önce build) |
+| `python3 scripts/import-app-content.py` | Kart verisini uygulama reposundan (`~/StudioProjects/tarot`) aktar |
+| `node scripts/build-images.mjs` | Kart, paylaşım ve ekran görüntülerini üret |
 
-## 🚀 Project Structure
+- `src/lib/site.ts`: diller, adresler, mağaza bağlantıları. Yeni dil veya sayfa buradan başlar.
+- `src/i18n/site/<dil>.json`: arayüz ve sayfa metinleri.
+- `src/data/cards/<dil>.json`: otomatik üretilir, elle düzenlemeyin; düzeltmeleri import betiğine ekleyin.
+- `src/data/extra/<dil>.txt`: siteye özgü aşk ve iş metinleri, her satır bir kart (`aşk|iş`). Şimdilik `en` ve `tr`.
+- İçerik değişince `site.ts` içindeki `CONTENT_DATE` tarihini güncelleyin.
 
-Inside of your Astro project, you'll see the following folders and files:
+**Koymayın:** uygulamadaki `tarotCardGeneralInterpretation` metni (biddytarot.com ile birebir aynı) ve 1971 U.S. Games baskısı kart görselleri.
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+**Değiştirmeyin:** `/support`, `/privacy-policy`, `/terms-of-use` adresleri. Mağazalar ve uygulama bunları kullanıyor.

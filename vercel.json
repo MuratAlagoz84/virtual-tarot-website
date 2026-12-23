@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/en", "destination": "/", "permanent": true },
+    { "source": "/en/", "destination": "/", "permanent": true },
+    { "source": "/blog", "destination": "/en/blog/", "permanent": true },
+    { "source": "/cards", "destination": "/en/tarot-card-meanings/", "permanent": true },
+    { "source": "/tr/cards", "destination": "/tr/tarot-kart-anlamlari/", "permanent": true },
+    { "source": "/en/cards", "destination": "/en/tarot-card-meanings/", "permanent": true },
+    { "source": "/es/cards", "destination": "/es/significado-cartas-tarot/", "permanent": true },
+    { "source": "/tr/features", "destination": "/tr/", "permanent": true },
+    { "source": "/features", "destination": "/", "permanent": true },
+    { "source": "/en/features", "destination": "/", "permanent": true },
+    { "source": "/es/features", "destination": "/es/", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/images/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }] }
+  ]
+}

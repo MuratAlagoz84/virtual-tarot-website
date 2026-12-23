@@ -1,0 +1,15 @@
+---
+import { cards, img, path, type Lang } from '../lib/site';
+interface Props { lang: Lang; ids: number[] }
+const { lang, ids } = Astro.props;
+const all = cards(lang);
+---
+<ul class="grid">
+  {ids.map((id) => (
+    <li><a href={path(lang, 'cards', id)}>
+      <img src={img(id, true)} alt="" width="180" height="309" loading="lazy" decoding="async" />
+      <span>{all[id].name}</span>
+      {all[id].en && <small lang="en" dir="ltr">{all[id].en}</small>}
+    </a></li>
+  ))}
+</ul>

@@ -1,0 +1,64 @@
+---
+// Tarayıcıda çalışan ücretsiz kart çekme aracı. Veri /data/<dil>.json dosyasından gelir.
+import StoreButtons from './StoreButtons.astro';
+import { t, type Lang } from '../lib/site';
+interface Props { lang: Lang; mode: 'daily' | 'yesno' }
+const { lang, mode } = Astro.props;
+const s = t(lang);
+---
+<section class="draw" data-draw={mode} data-lang={lang} data-up={s.ui.upright} data-rev={s.ui.reversed}>
+  <button type="button" class="back" data-go aria-label={s[mode].btn}><span aria-hidden="true">✦</span></button>
+  <button type="button" class="btn" data-go>{s[mode].btn}</button>
+  <div class="result" hidden aria-live="polite">
+    <img data-img alt="" width="385" height="660" />
+    <div>
+      <p class="answer" data-answer hidden></p>
+      <h2 data-name tabindex="-1"></h2>
+      <p class="kw" data-kw></p>
+      <p data-text></p>
+      <p><a data-link class="more">{s.ui.readCard}</a></p>
+      <div class="after">
+        <p><strong>{s.daily.after}</strong></p>
+        <StoreButtons lang={lang} page={`${mode}_result`} />
+      </div>
+      {mode === 'yesno' && <button type="button" class="btn ghost" data-again>{s.yesno.btn}</button>}
+    </div>
+  </div>
+</section>
+<script>
+  type C = { n: string; u: string; i: string; k: [string, string]; d: [string, string]; y: [string, string] };
+  for (const el of document.querySelectorAll<HTMLElement>('[data-draw]')) {
+    const q = <T extends HTMLElement>(s: string) => el.querySelector<T>(s)!;
+    const daily = el.dataset.draw === 'daily';
+    const now = new Date();
+    const today = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+    let data: Promise<C[]> | undefined;
+    const load = () => (data ??= fetch(`/data/${el.dataset.lang}.json`).then((r) => {
+      if (!r.ok) throw new Error(String(r.status));
+      return r.json();
+    }).catch((e) => { data = undefined; throw e; }));
+    const saved = () => { try { const v = JSON.parse(localStorage.getItem('vt-daily') || 'null'); return v?.date === today ? v : null; } catch { return null; } };
+    const show = async (pick: { id: number; rev: number }, focus: boolean) => {
+      const c = (await load())[pick.id];
+      const r = pick.rev;
+      const image = q<HTMLImageElement>('[data-img]');
+      image.src = c.i; image.alt = c.n; image.classList.toggle('rev', !!r);
+      q('[data-name]').textContent = `${c.n} (${r ? el.dataset.rev : el.dataset.up})`;
+      q('[data-kw]').textContent = c.k[r];
+      q('[data-text]').textContent = daily ? c.d[r] : '';
+      q<HTMLAnchorElement>('[data-link]').href = c.u;
+      const a = q('[data-answer]'); a.hidden = daily; a.textContent = c.y[r];
+      el.querySelectorAll<HTMLElement>('[data-go]').forEach((b) => (b.hidden = true));
+      q('.result').hidden = false;
+      if (focus) q('[data-name]').focus({ preventScroll: true });
+    };
+    const draw = () => {
+      const pick = (daily && saved()) || { id: Math.floor(Math.random() * 78), rev: Math.random() < 0.3 ? 1 : 0, date: today };
+      if (daily) try { localStorage.setItem('vt-daily', JSON.stringify(pick)); } catch {}
+      show(pick, true).catch(() => {});
+    };
+    el.querySelectorAll('[data-go],[data-again]').forEach((b) => b.addEventListener('click', draw));
+    const s = daily && saved();
+    if (s) show(s, false).catch(() => {});
+  }
+</script>

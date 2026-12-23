@@ -1,184 +1,107 @@
 ---
-// src/layouts/Layout.astro
-import { translations } from '../i18n/ui'; // Çevirileri import et
-import type { UIStrings } from '../i18n/ui'; // Tip tanımını import et
+import '../styles.css';
+import { APP_STORE_ID, BLOG, HREFLANG, LANGS, PRIVACY, RTL, SITE, abs, appStore, ogLocale, og, path, playStore, t, type Alt, type Lang, type PageType } from '../lib/site';
 
 export interface Props {
-    title: string;
-    description?: string;
-    keywords?: string;
-    meta?: {
-        [key: string]: any;
-    };
-    lang: string; // Hangi dilde olduğunu söyleyen prop
+  title: string;
+  description: string;
+  lang: string;
+  /** Aynı sayfanın diğer dillerdeki adresleri. Verilmezse hreflang basılmaz. */
+  alts?: Alt[];
+  image?: string;
+  page?: string;
+  current?: PageType | 'blog';
+  jsonld?: object[];
+  ogType?: string;
 }
-
-const { title, description, keywords, meta = {}, lang } = Astro.props;
-
-// Mevcut dil için çevirileri al
-const t = translations[lang] || translations.en; // Eğer dil bulunamazsa İngilizce'ye fallback yap
-
-// hreflang için linkleri oluştur
-const alternateLinks = Object.keys(translations).map(locale => ({
-  lang: locale,
-  url: locale === 'en' ? '/' : `/${locale}/`
-}));
-
-const metaDescription = description || "Illuminate your future with Virtual Tarot. Explore the mysteries of Tarot cards. Download for free on Android and iOS.";
-const metaKeywords = keywords || "tarot, virtual tarot, tarot cards, tarot reading, divination, fortune telling";
+const { title, description, alts = [], image = og(), page = 'page', current, jsonld = [], ogType = 'website' } = Astro.props;
+const lang = Astro.props.lang as Lang;
+const s = t(lang);
+const canonical = abs(Astro.url.pathname.replace(/\/?$/, '/'));
+const menu = (['cards', 'daily', 'yesno', 'spreads'] as const).map((k) => ({ k, href: path(lang, k), label: s.nav[k] }));
+const langLinks = LANGS.map((l) => ({ l, href: alts.find((a) => a.lang === l)?.path ?? path(l, 'home'), name: t(l).name }));
+const xdefault = alts.find((a) => a.lang === 'en');
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Virtual Tarot', url: `${SITE}/`, logo: `${SITE}/images/icon.png` },
+  ...jsonld,
+];
 ---
-
 <!DOCTYPE html>
-<html lang={lang}>
+<html lang={HREFLANG[lang] ?? lang} dir={RTL.has(lang) ? 'rtl' : 'ltr'}>
 <head>
-    <meta charset="UTF-8">
-    <meta name="description" content={metaDescription} />
-    <meta name="keywords" content={metaKeywords} />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="author" content="Virtual Tarot Team" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
-    
-    <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={metaDescription} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={Astro.url} />
-    <meta property="og:image" content="https://virtualtarotapp.com/images/og-default.jpg" />
-    <meta property="og:site_name" content="Virtual Tarot" />
-    
-    <!-- Twitter Card Meta Tags -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={metaDescription} />
-    <meta name="twitter:image" content="https://virtualtarotapp.com/images/og-default.jpg" />
-    
-    <!-- Additional Meta Tags -->
-    <meta name="theme-color" content="#4a148c" />
-    <meta name="robots" content="index, follow" />
-    
-    <title>{title}</title>
-    
-    <!-- HREFLANG ETİKETLERİ -->
-    <link rel="alternate" hreflang="x-default" href="https://virtualtarotapp.com" />
-    {alternateLinks.map(link => (
-        <link rel="alternate" hreflang={link.lang} href={`https://virtualtarotapp.com${link.url}`} />
-    ))}
-    
-    <!-- Structured Data -->
-    <script type="application/ld+json" set:html={JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "Virtual Tarot",
-        "url": "https://virtualtarotapp.com",
-        "description": metaDescription,
-        "potentialAction": {
-            "@type": "SearchAction",
-            "target": "https://virtualtarotapp.com/search?q={search_term_string}",
-            "query-input": "required name=search_term_string"
-        },
-        "inLanguage": lang
-    })}></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  {alts.map((a) => <link rel="alternate" hreflang={HREFLANG[a.lang] ?? a.lang} href={abs(a.path)} />)}
+  {xdefault && <link rel="alternate" hreflang="x-default" href={abs(xdefault.path)} />}
+  <meta name="apple-itunes-app" content={`app-id=${APP_STORE_ID}`} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#2a1458" />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:site_name" content="Virtual Tarot" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={image} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content={ogLocale(lang)} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />
 </head>
 <body>
-    <header>
-        <div class="header-content">
-            <a href="/" class="logo">Virtual Tarot</a>
-            <nav>
-                <a href={`/${lang}/features`}>{t.nav.features}</a>
-                <a href={`/${lang}/cards`}>{t.nav.cardMeanings}</a>
-                <a href={`/${lang}/blog`}>{t.nav.blog}</a>
-            </nav>
-        </div>
-    </header>
-    <main>
-        <slot /> <!-- Sayfanın içeriği buraya gelecek -->
-    </main>
-    <footer>
-        <p>{t.footer.copyright}</p>
-        <div class="footer-links">
-            <a href="/privacy-policy">{t.footer.privacyPolicy}</a>
-            <a href="/terms-of-use">Terms of Use</a>
-            <a href="/support">Support</a>
-        </div>
-    </footer>
+  <a class="skip" href="#content">{s.ui.home} ↓</a>
+  <div class="suggest" data-suggest hidden><a></a><button type="button" aria-label="×">×</button></div>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href={path(lang, 'home')}><img src="/images/icon.png" alt="" width="34" height="34" />Virtual Tarot</a>
+      <nav aria-label="Virtual Tarot">
+        {menu.map((m) => <a href={m.href} aria-current={current === m.k ? 'page' : undefined}>{m.label}</a>)}
+        {BLOG[lang] && <a href={BLOG[lang]} aria-current={current === 'blog' ? 'page' : undefined}>{s.nav.blog}</a>}
+      </nav>
+      <details class="langs">
+        <summary aria-label={`${s.ui.language}: ${s.name}`}>{s.name}</summary>
+        <ul>{langLinks.map((x) => <li><a href={x.href} hreflang={HREFLANG[x.l] ?? x.l} lang={HREFLANG[x.l] ?? x.l} data-l={x.l} aria-current={x.l === lang ? 'true' : undefined}>{x.name}</a></li>)}</ul>
+      </details>
+    </div>
+  </header>
+  <div id="content"><slot /></div>
+  <footer class="foot">
+    <div class="wrap">
+      <ul>
+        {menu.map((m) => <li><a href={m.href}>{m.label}</a></li>)}
+        {BLOG[lang] && <li><a href={BLOG[lang]}>{s.nav.blog}</a></li>}
+        <li><a href={path(lang, 'support')}>{s.nav.support}</a></li>
+        <li><a href={PRIVACY(lang)}>{s.ui.privacy}</a></li>
+        <li><a href="/terms-of-use/">{s.ui.terms}</a></li>
+      </ul>
+      <p>{s.ui.disclaimer}</p>
+      <ul class="l">{langLinks.map((x) => <li><a href={x.href} hreflang={HREFLANG[x.l] ?? x.l} lang={HREFLANG[x.l] ?? x.l}>{x.name}</a></li>)}</ul>
+      <p>© {new Date().getFullYear()} Virtual Tarot</p>
+    </div>
+  </footer>
+  <div class="bar"><a href={playStore(lang, `${page}_bar`)} data-ios={appStore()}>{s.ui.getApp}</a></div>
+  <script>
+    // iPhone/iPad ziyaretçisini App Store'a, diğerlerini Google Play'e götür
+    const bar = document.querySelector<HTMLAnchorElement>('.bar a');
+    if (bar && /iPhone|iPad|iPod/.test(navigator.userAgent)) bar.href = bar.dataset.ios!;
+    // Tarayıcı dili farklıysa öner; otomatik yönlendirme yok (Google botu her dili görebilsin)
+    const box = document.querySelector<HTMLElement>('[data-suggest]')!;
+    const here = document.documentElement.lang.slice(0, 2);
+    const want = (navigator.language || '').slice(0, 2).toLowerCase();
+    const link = document.querySelector<HTMLAnchorElement>(`.langs a[data-l="${CSS.escape(want)}"]`);
+    let closed = false;
+    try { closed = localStorage.getItem('vt-lang') === '1'; } catch {}
+    if (link && want !== here && !closed) {
+      const a = box.querySelector('a')!;
+      a.href = link.href; a.lang = want; a.textContent = `${link.textContent} →`;
+      box.hidden = false;
+      box.querySelector('button')!.addEventListener('click', () => { box.hidden = true; try { localStorage.setItem('vt-lang', '1'); } catch {} });
+    }
+  </script>
 </body>
 </html>
-
-<style is:global>
-    :root {
-        --primary-color: #4a148c;
-        --secondary-color: #7b1fa2;
-        --text-color: #333;
-        --light-bg-color: #f7f4ff;
-        --white-color: #ffffff;
-        --max-width: 1200px;
-    }
-    
-    body {
-        margin: 0;
-        font-family: sans-serif;
-        background-color: var(--white-color);
-        color: var(--text-color);
-        line-height: 1.6;
-    }
-    
-    header {
-        background: var(--white-color);
-        padding: 1rem 2rem;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        position: sticky;
-        top: 0;
-        z-index: 100;
-    }
-    
-    .header-content {
-        max-width: var(--max-width);
-        margin: 0 auto;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
-    
-    .logo {
-        font-size: 1.5rem;
-        font-weight: bold;
-        color: var(--primary-color);
-        text-decoration: none;
-    }
-    
-    nav a {
-        color: var(--text-color);
-        text-decoration: none;
-        margin-left: 1.5rem;
-        font-weight: 500;
-        transition: color 0.2s ease-in-out;
-    }
-    
-    nav a:hover {
-        color: var(--primary-color);
-    }
-    
-    footer {
-        background: var(--text-color);
-        color: var(--light-bg-color);
-        text-align: center;
-        padding: 1.5rem;
-        margin-top: 2rem;
-    }
-    
-    .footer-links {
-        margin-top: 1rem;
-    }
-    
-    footer a {
-        color: var(--light-bg-color);
-        margin: 0 0.5rem;
-        text-decoration: none;
-        transition: opacity 0.2s ease-in-out;
-    }
-    
-    footer a:hover {
-        opacity: 0.8;
-    }
-</style>

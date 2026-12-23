@@ -1,29 +1,11 @@
-import type { APIRoute } from "astro";
-
-const languages = ['en', 'tr', 'es', 'fr', 'de', 'it', 'pt', 'ru', 'ja', 'zh', 'ar'];
-
-export const GET: APIRoute = async ({ site }) => {
-  const siteUrl = site?.toString() || 'https://www.virtualtarotapp.com';
-  const baseUrl = siteUrl.endsWith('/') ? siteUrl.slice(0, -1) : siteUrl;
-  
+import { BLOG, CONTENT_DATE, LANGS, POSTS, abs, cards, path, type PageType } from '../lib/site';
+const TYPES: PageType[] = ['home', 'cards', 'daily', 'yesno', 'spreads', 'support'];
+export const GET = () => {
   const urls = [
-    `${baseUrl}/`,
-    ...languages.map(lang => `${baseUrl}/${lang}/`)
-  ];
-
-  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(url => `  <url>
-    <loc>${url}</loc>
-    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>`).join('\n')}
-</urlset>`;
-
-  return new Response(sitemap, {
-    headers: {
-      "Content-Type": "application/xml; charset=utf-8",
-    },
-  });
+    ...LANGS.flatMap((l) => [...TYPES.map((p) => path(l, p)), ...cards(l).map((c) => path(l, 'cards', c.id))]),
+    ...Object.values(BLOG), ...Object.values(POSTS),
+    '/privacy-policy/', '/tr/privacy-policy/', '/terms-of-use/',
+  ] as string[];
+  const body = urls.map((u) => `<url><loc>${abs(u)}</loc><lastmod>${CONTENT_DATE}</lastmod></url>`).join('\n');
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>`, { headers: { 'Content-Type': 'application/xml' } });
 };

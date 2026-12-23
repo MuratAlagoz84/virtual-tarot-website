@@ -1,18 +1,18 @@
 ---
 // src/pages/tr/tarot-nedir.astro
-import Layout from '../../../layouts/Layout.astro'; // Yol düzeltildi: ../../../ yerine ../../
-import LanguageSwitcher from '../../../components/LanguageSwitcher.astro'; // Yol düzeltildi
-import SocialShare from '../../../components/SocialShare.astro'; // Yol düzeltildi
-import RelatedPosts from '../../../components/RelatedPosts.astro'; // Yol düzeltildi
-import PostNavigation from '../../../components/PostNavigation.astro'; // Yol düzeltildi
+import Layout from '../../../layouts/Layout.astro';
+import Cta from '../../../components/Cta.astro';
+import { LANGS, POSTS, SITE, abs, t } from '../../../lib/site';
+const s = t('tr');
+const alts = LANGS.filter((l) => POSTS[l]).map((lang) => ({ lang, path: POSTS[lang]! }));
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: 'Tarot Nedir? Tarot Kartlarına Yeni Başlayanlar İçin Rehber', image: `${SITE}/images/og/default.jpg`, datePublished: '2025-07-07', dateModified: '2026-12-23', inLanguage: 'tr', mainEntityOfPage: abs(POSTS.tr!), author: { '@id': `${SITE}/#org` }, publisher: { '@id': `${SITE}/#org` } }]; // Yol düzeltildi: ../../../ yerine ../../
 ---
 
 <Layout title="Tarot Nedir? Tarot Kartlarına Yeni Başlayanlar İçin Rehber" 
          description="Tarot kartlarının büyüleyici dünyasını keşfedin. Tarot nedir, nasıl çalışır ve Virtual Tarot uygulamamızla nasıl içgörülü okumalar yapabileceğinizi öğrenin." 
-         lang="tr">
-  <main class="blog-content">
+         lang="tr" alts={alts} current="blog" page="blog" ogType="article" jsonld={jsonld}>
+  <main class="wrap prose">
     <div class="blog-header-container">
-      <LanguageSwitcher />
       <header class="blog-header">
         <h1>Tarot Nedir? Tarot Kartlarına Yeni Başlayanlar İçin Rehber</h1>
         <div class="meta-info">
@@ -24,11 +24,7 @@ import PostNavigation from '../../../components/PostNavigation.astro'; // Yol d�
         </div>
       </header>
       
-      <div class="featured-image">
-        <img src="/images/mockup-interpretation.webp" alt="Tarot kartı okuma illüstrasyonu" />
-      </div>
-      
-      <SocialShare />
+      <img src="/images/og/default.jpg" alt="" width="1200" height="630" style="border-radius:14px" />
     </div>
     
     <section class="blog-section">
@@ -42,15 +38,15 @@ import PostNavigation from '../../../components/PostNavigation.astro'; // Yol d�
       <p>Geleneksel bir Tarot destesi iki ana bölümden oluşur:</p>
       
       <h3>Büyük Arkana</h3>
-      <p>Büyük Arkana, önemli yaşam olaylarını, ruhsal dersleri ve arketipik enerjileri temsil eden 22 karttan oluşur. Bu kartlar, Budala, Sihirbaz, Rahibe ve Dünya gibi güçlü sembolleri tasvir eder. Bir okumada ortaya çıktıklarında, genellikle yaşam yolculuğunuzdaki büyük etkileri veya dönüm noktalarını gösterirler.</p>
+      <p>Büyük Arkana, önemli yaşam olaylarını, ruhsal dersleri ve arketipik enerjileri temsil eden 22 karttan oluşur. Bu kartlar, Budala, Sihirbaz, Azize ve Dünya gibi güçlü sembolleri tasvir eder. Bir okumada ortaya çıktıklarında, genellikle yaşam yolculuğunuzdaki büyük etkileri veya dönüm noktalarını gösterirler.</p>
       
       <h3>Küçük Arkana</h3>
-      <p>Küçük Arkana, Değnekler, Kadehler, Kılıçlar ve Pentaküller olmak üzere dört takıma ayrılan 56 karttan oluşur. Her takım yaşamın farklı yönlerine karşılık gelir:</p>
+      <p>Küçük Arkana, Asalar (Değnekler), Kadehler, Kılıçlar ve Tılsımlar (Pentakller) olmak üzere dört takıma ayrılan 56 karttan oluşur. Her takım yaşamın farklı yönlerine karşılık gelir:</p>
       <ul>
-        <li><strong>Değnekler:</strong> Yaratıcılık, tutku, ilham ve eylem</li>
+        <li><strong>Asalar (Değnekler):</strong> Yaratıcılık, tutku, ilham ve eylem</li>
         <li><strong>Kadehler:</strong> Duygular, ilişkiler, sezgi ve bilinçaltı</li>
         <li><strong>Kılıçlar:</strong> Zeka, iletişim, çatışma ve zorluklar</li>
-        <li><strong>Pentaküller:</strong> Maddi dünya, finans, kariyer ve fiziksel sağlık</li>
+        <li><strong>Tılsımlar (Pentakller):</strong> Maddi dünya, finans, kariyer ve fiziksel sağlık</li>
       </ul>
     </section>
     
@@ -77,7 +73,7 @@ import PostNavigation from '../../../components/PostNavigation.astro'; // Yol d�
       <h2>Tarot'a Başlamak</h2>
       <p>Tarot'a yeni başlıyorsanız, başlamak göz korkutucu görünebilir, ama düşündüğünüzden daha kolaydır:</p>
       <ol>
-        <li><strong>Bir dest seçin:</strong> Sizinle görsel ve sezgisel olarak rezonans kuran bir dest seçin.</li>
+        <li><strong>Bir deste seçin:</strong> Sizinle görsel ve sezgisel olarak bağ kurduğunuz bir deste seçin.</li>
         <li><strong>Kendinizi tanıyın:</strong> Kartlarınızla zaman geçirin, imgelere bakın ve anlamları hakkında okuyun.</li>
         <li><strong>Basit başlayın:</strong> Kartlarla ilişkinizi kurmak için tek kartlı günlük çekimlerle başlayın.</li>
         <li><strong>Bir günlük tutun:</strong> Okumalarınızı ve yansımalarınızı kaydederek ilerlemenizi takip edin.</li>
@@ -98,131 +94,7 @@ import PostNavigation from '../../../components/PostNavigation.astro'; // Yol d�
       <p>Tam bir acemi olsanız da deneyimli bir Tarot tutkunu olsanız da, Virtual Tarot bu kadim uygulamaya modern bir yaklaşım sunar.</p>
     </section>
     
-    <section class="blog-section cta-section">
-      <h2>Tarot Yolculuğunuza Bugün Başlayın</h2>
-      <p>Virtual Tarot'u şimdi indirin ve kartların bilgelğini parmaklarınızın ucunda keşfedin. Güzel tasarlanmış uygulamamızla netlik kazanın, yön bulun ve sezginizi açığa çıkarın.</p>
-      <div class="app-badges">
-        <a href="https://apps.apple.com/app/virtual-tarot" target="_blank" rel="noopener noreferrer">
-          <img src="/images/app-store-badge.svg" alt="App Store'dan indirin" />
-        </a>
-        <a href="https://play.google.com/store/apps/details?id=com.virtualtarot" target="_blank" rel="noopener noreferrer">
-          <img src="/images/google-play-badge.svg" alt="Google Play'den alın" />
-        </a>
-      </div>
-    </section>
-    
-    <RelatedPosts />
-    <PostNavigation />
+    <p>Sıradaki adım: <a href="/tr/tarot-kart-anlamlari/">78 tarot kartının anlamını</a> oku ya da adım adım anlatılan <a href="/tr/tarot-acilimlari/">yedi tarot açılımına</a> bak.</p>
+    <Cta lang="tr" page="blog" title={s.cta[0]} text={s.cta[1]} n={1} />
   </main>
-  
-  <style scoped>
-    .blog-content {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 2rem;
-    }
-    
-    .blog-header-container {
-      margin-bottom: 2rem;
-    }
-    
-    .blog-header {
-      margin-bottom: 1.5rem;
-    }
-    
-    .blog-header h1 {
-      font-size: 2.5rem;
-      color: var(--primary-color);
-      margin-bottom: 0.5rem;
-      line-height: 1.2;
-    }
-    
-    .meta-info {
-      color: #666;
-      font-size: 0.9rem;
-    }
-    
-    .featured-image {
-      margin-bottom: 2rem;
-      border-radius: 8px;
-      overflow: hidden;
-    }
-    
-    .featured-image img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-    
-    .blog-section {
-      margin-bottom: 2.5rem;
-    }
-    
-    .blog-section h2 {
-      font-size: 1.8rem;
-      color: var(--primary-color);
-      margin-bottom: 1rem;
-      border-bottom: 2px solid var(--secondary-color);
-      padding-bottom: 0.5rem;
-    }
-    
-    .blog-section h3 {
-      font-size: 1.4rem;
-      color: var(--secondary-color);
-      margin-top: 1.5rem;
-      margin-bottom: 0.8rem;
-    }
-    
-    .blog-section p {
-      margin-bottom: 1rem;
-      line-height: 1.7;
-    }
-    
-    .blog-section ul, .blog-section ol {
-      margin-left: 2rem;
-      margin-bottom: 1rem;
-    }
-    
-    .blog-section li {
-      margin-bottom: 0.5rem;
-    }
-    
-    .cta-section {
-      background-color: var(--light-bg-color);
-      padding: 2rem;
-      border-radius: 8px;
-      text-align: center;
-    }
-    
-    .cta-section h2 {
-      border-bottom: none;
-      margin-bottom: 1rem;
-    }
-    
-    .app-badges {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      margin-top: 1.5rem;
-    }
-    
-    .app-badges img {
-      height: 50px;
-    }
-    
-    @media (max-width: 768px) {
-      .blog-content {
-        padding: 1rem;
-      }
-      
-      .blog-header h1 {
-        font-size: 2rem;
-      }
-      
-      .app-badges {
-        flex-direction: column;
-        align-items: center;
-      }
-    }
-  </style>
 </Layout>

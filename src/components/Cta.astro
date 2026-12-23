@@ -1,0 +1,14 @@
+---
+import StoreButtons from './StoreButtons.astro';
+import { shot, type Lang } from '../lib/site';
+interface Props { lang: Lang; page: string; title: string; text: string; n?: number }
+const { lang, page, title, text, n = 1 } = Astro.props;
+---
+<aside class="cta">
+  <div>
+    <h2>{title}</h2>
+    <p>{text}</p>
+    <StoreButtons lang={lang} page={page} />
+  </div>
+  <img class="cta-shot" src={shot(lang, n)} alt="" width="480" height="1043" loading="lazy" />
+</aside>
