@@ -52,7 +52,7 @@ Sağdaki sorularda ortak bir şey var: Cevabı duyunca yapacak bir şeyiniz olur
 19. Aşkı nerede aramıyorum?
 20. Bu dönem kendimle ilişkimde neye ihtiyacım var?
 
-Bu soruları konumlara yerleştirmek isterseniz [tarot aşk açılımı](post:love-spread) yazısındaki düzenler işini görür.
+Bu soruları konumlara yerleştirmek isterseniz [tarot aşk açılımı](post:love-spread) yazısındaki düzenler işinizi görür.
 
 ## Eski sevgili için tarot soruları
 
