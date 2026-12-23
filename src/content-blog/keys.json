@@ -1,0 +1,14 @@
+{
+"birth-card":{"order":1,"cards":[4,13,17],"tool":"birth-card"},
+"read-yourself":{"order":2,"cards":[1,9,2]},
+"new-year":{"order":3,"cards":[11,2,17]},
+"rauhnaechte":{"order":3,"cards":[9,17,10]},
+"questions":{"order":4,"cards":[2,6,11]},
+"zodiac":{"order":5,"cards":[4,8,18]},
+"reversed":{"order":6,"cards":[12,16,13]},
+"love-spread":{"order":7,"cards":[37,6,45]},
+"accuracy":{"order":8,"cards":[2,18,19]},
+"katina":{"order":9,"cards":[6,37,2]},
+"oracle":{"order":9,"cards":[2,17,0]},
+"court":{"order":10,"cards":[34,49,60]}
+}

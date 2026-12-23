@@ -1,11 +1,9 @@
 ---
 key: court
-order: 10
 date: '2026-12-23'
 title: 'Tarot Saray Kartları: Prens, Şövalye, Kraliçe ve Kral'
 h1: 'Tarotta saray kartları nasıl yorumlanır?'
 description: 'Saray kartı bir kişiyi mi, bir hâli mi anlatır? 16 kartın kısa anlam tablosu ve falda ne zaman kim olduğunu anlamanın yolu.'
-cards: [34, 49, 60]
 ---
 Saray kartları, yeni başlayanların en çok takıldığı on altı karttır. Resimde bir olay yoktur, yalnızca biri durur ve sana bakar. "Bu kim?" sorusu da orada başlar. İyi haber: Dört rütbe ile dört seriyi bilirsen on altı kartı ezberlemeden okuyabilirsin.
 

@@ -1,11 +1,9 @@
 ---
 key: katina
-order: 9
 date: '2026-12-23'
 title: 'Katina Falı ile Tarot Arasındaki Fark Nedir?'
 h1: 'Katina ile tarot arasındaki fark'
 description: 'Katina falı nedir, tarottan farkı ne, aşk için hangisi seçilir? Deste, açılım, ters kart ve soru türüne göre kısa karşılaştırma.'
-cards: [6, 37, 2]
 ---
 Katina ve tarot sık sık aynı masada anılır ama farklı destelerle bakılır ve farklı sorulara iyi gelir. Kısaca: Katina neredeyse tamamen aşk ve ilişki üzerine kuruludur, tarot hayatın her alanına bakar.
 

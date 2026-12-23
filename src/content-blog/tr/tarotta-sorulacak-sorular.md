@@ -1,11 +1,9 @@
 ---
 key: questions
-order: 4
 date: '2026-12-23'
 title: 'Tarotta Sorulacak Sorular: Aşk, Eski Sevgili, İş (60 Örnek)'
 h1: 'Tarotta sorulacak sorular: 60 örnek'
 description: 'Tarotta ne sorulur? Aşk, eski sevgili, iş, para ve karar için 60 hazır tarot sorusu ve iyi soru kurmanın basit formülü.'
-cards: [2, 6, 11]
 ---
 Aynı kart, iyi sorulmuş bir soruda yol gösterir, kötü sorulmuş bir soruda kafa karıştırır. Aşağıdaki soruları olduğu gibi kullanabilir ya da kendi durumuna göre değiştirebilirsin.
 

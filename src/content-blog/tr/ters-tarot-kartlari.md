@@ -1,11 +1,9 @@
 ---
 key: reversed
-order: 6
 date: '2026-12-23'
 title: 'Ters Tarot Kartları Ne Anlama Gelir? Kolay Yorum Rehberi'
 h1: 'Ters tarot kartları nasıl yorumlanır?'
 description: 'Tarotta ters kart kötü müdür, düz mü ters mi nasıl anlaşılır? Beş yorum yöntemi ve Ölüm, Kule, Şeytan gibi kartların ters anlamı.'
-cards: [12, 16, 13]
 ---
 Ters kart, sana göre baş aşağı duran karttır. Kötü haber demek değildir. Çoğu zaman aynı konunun içe dönmüş, gecikmiş ya da abartılmış hâlini anlatır. Bazı ters kartlar düz hâlinden daha rahatlatıcıdır.
 

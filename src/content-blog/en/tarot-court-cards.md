@@ -1,11 +1,9 @@
 ---
 key: court
-order: 10
 date: '2026-12-23'
 title: 'Tarot Court Cards Explained: Page, Knight, Queen, King'
 h1: 'Tarot court cards explained'
 description: 'Is a court card a person, a part of you or advice? A one-table cheat sheet for all 16 court cards and a simple way to tell.'
-cards: [34, 49, 60]
 ---
 Court cards are the sixteen cards that trouble beginners most. Nothing happens in the picture. Someone just stands there and looks at you, and you wonder who it is. The good news: once you know four ranks and four suits, you can read all sixteen without memorising them.
 

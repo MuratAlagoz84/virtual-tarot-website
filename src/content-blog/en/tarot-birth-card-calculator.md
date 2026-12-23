@@ -1,12 +1,9 @@
 ---
 key: birth-card
-order: 1
 date: '2026-12-23'
 title: 'Tarot Birth Card Calculator and All 22 Meanings'
 h1: 'Tarot birth card calculator'
 description: 'Enter your date of birth to find your tarot birth card, its companion card and your 2027 year card. Includes the method and all 22 meanings.'
-cards: [4, 13, 17]
-tool: birth-card
 ---
 Your birth card is the Major Arcana card that the numbers in your date of birth lead to. You don't draw it, you work it out, and it stays the same for life. Think of it the way you think of a zodiac sign: it doesn't write your fate, but it gives you a good way to talk about the themes that keep coming back.
 

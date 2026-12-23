@@ -70,7 +70,7 @@ export const appStore = () => `https://apps.apple.com/app/id${APP_STORE_ID}`;
 export const playStore = (l: string, page: string) =>
   `https://play.google.com/store/apps/details?id=${PLAY_ID}&hl=${l}&referrer=${encodeURIComponent(`utm_source=website&utm_medium=${page}&utm_campaign=site_${l}`)}`;
 
-/** Blog yazıları yalnız iki dilde var. */
-export const BLOG = { en: '/en/blog/', tr: '/tr/blog/' } as Partial<Record<Lang, string>>;
+export const BLOG = Object.fromEntries(LANGS.map((l) => [l, `/${l}/blog/`])) as Record<Lang, string>;
+/** Markdown'a taşınmamış ilk başlangıç yazıları. */
 export const POSTS = { en: '/en/blog/what-is-tarot/', tr: '/tr/blog/tarot-nedir/' } as Partial<Record<Lang, string>>;
 export const PRIVACY = (l: Lang) => (l === 'tr' ? '/tr/privacy-policy/' : '/privacy-policy/');

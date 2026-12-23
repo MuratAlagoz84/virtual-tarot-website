@@ -1,11 +1,9 @@
 ---
 key: love-spread
-order: 7
 date: '2026-12-23'
 title: 'Tarot Aşk Açılımı: 4 Düzen ve Aşkı Anlatan Kartlar'
 h1: 'Tarot aşk açılımı nasıl yapılır?'
 description: 'Üç kartlık aşk açılımı, ilişki açılımı, eski sevgili ve yalnızlar için düzenler. Aşkı anlatan kartlar ve örnek yorum bir arada.'
-cards: [37, 6, 45]
 ---
 Aşk falı, tarotta en çok bakılan faldır ve en kolay yanlış okunanıdır. Çünkü cevabı duymak istediğimiz gibi duyarız. Aşağıdaki dört düzen, seni "seviyor mu, sevmiyor mu" döngüsünden çıkarıp gerçekten işe yarayan bir yere götürür.
 

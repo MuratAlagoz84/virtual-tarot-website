@@ -2,7 +2,7 @@
 // Kullanım: node scripts/build-images.mjs [tarot repo yolu]
 // Kart taramaları 1909 baskısıdır ve kamu malıdır (tarot/docs/card_artwork_license.md).
 import sharp from 'sharp';
-import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { homedir } from 'node:os';
 
 const app = process.argv[2] ?? `${homedir()}/StudioProjects/tarot`;
@@ -30,13 +30,7 @@ const og = async (ids, file) => {
   await sharp(bg).composite(layers).jpeg({ quality: 80, mozjpeg: true }).toFile(`${out}/og/${file}.jpg`);
 };
 await og([17, 1, 19], 'default');
-// Blog paylaşım görselleri: yazının başındaki `cards` alanından
-for (const f of readdirSync('src/content-blog/en')) {
-  const md = readFileSync(`src/content-blog/en/${f}`, 'utf8');
-  await og(JSON.parse(md.match(/^cards: (.*)$/m)[1]), `blog-${md.match(/^key: (.*)$/m)[1]}`);
-}
-// Yalnız Türkçede olan yazı
-await og([6, 37, 2], 'blog-katina');
+for (const [key, m] of Object.entries(JSON.parse(readFileSync('src/content-blog/keys.json', 'utf8')))) await og(m.cards, `blog-${key}`);
 
 await Promise.all(cards.map(async (c) => {
   const src = `${app}/images/m${c.id}.jpg`;

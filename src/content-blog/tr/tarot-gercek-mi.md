@@ -1,11 +1,9 @@
 ---
 key: accuracy
-order: 8
 date: '2026-12-23'
 title: 'Tarot Gerçek mi, Ne Kadar Doğru? Dürüst Bir Cevap'
 h1: 'Tarot gerçek mi, ne kadar doğru çıkar?'
 description: 'Tarot geleceği bilir mi, neden doğru çıkıyor gibi gelir, yapay zekâ yorumu güvenilir mi? Abartısız ve dürüst cevaplar.'
-cards: [2, 18, 19]
 ---
 Kısa cevap: Tarotun geleceği bildiğine dair güvenilir bir bilimsel kanıt yok. Buna rağmen birçok insan için işe yarıyor. İkisi aynı anda doğru olabilir, çünkü tarotun yaptığı iş tahmin etmek değil, düşündürmek.
 

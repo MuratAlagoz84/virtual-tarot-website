@@ -27,9 +27,9 @@ const date = new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' 
   <main class="wrap">
     <article class="post">
       <h1>{post.h1}</h1>
-      <p class="meta">{s.blog.author} · <time datetime={post.date}>{date}</time> · {s.blog.minutes.replace('{m}', String(post.minutes))}</p>
+      <p class="meta"><bdi>{s.blog.author}</bdi> · <time datetime={post.date}><bdi>{date}</bdi></time> · <bdi>{s.blog.minutes.replace('{m}', String(post.minutes))}</bdi></p>
       {post.tool === 'birth-card' ? <div class="lead-in"><BirthCard lang={lang} /></div> : <div class="posthero lead-in" aria-hidden="true">{post.cards.map((id) => <img src={img(id)} alt="" width="385" height="660" />)}</div>}
-      <nav class="toc" aria-label={s.blog.toc}><strong>{s.blog.toc}</strong><ol>{post.toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></nav>
+      <nav class="toc" aria-label={s.blog.toc}><strong>{s.blog.toc}</strong><ol>{post.toc.map((h) => <li><a href={`#${h.slug}`}>{h.text.replace(/^\d+\. /, '')}</a></li>)}</ol></nav>
       <div class="body" set:html={html} />
     </article>
     <Cta lang={lang} page="blog" title={s.cta[0]} text={s.cta[1]} n={1} />

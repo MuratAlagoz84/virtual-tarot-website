@@ -1,11 +1,9 @@
 ---
 key: love-spread
-order: 7
 date: '2026-12-23'
 title: 'Tarot Love Spreads: 4 Layouts and the Cards That Mean Love'
 h1: 'Four tarot love spreads that help'
 description: 'Four tarot love spreads for couples, crushes, exes and singles, the cards that mean love, and a worked example you can follow.'
-cards: [37, 6, 45]
 ---
 Love readings are the most popular kind and the easiest to misread, because we hear what we hope for. These four layouts take you out of the "do they, don't they" loop and give you something to act on.
 

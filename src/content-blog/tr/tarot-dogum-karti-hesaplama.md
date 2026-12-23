@@ -1,12 +1,9 @@
 ---
 key: birth-card
-order: 1
 date: '2026-12-23'
 title: 'Tarot Doğum Kartı Hesaplama ve 22 Kartın Anlamı'
 h1: 'Tarot doğum kartı hesaplama'
 description: 'Doğum tarihini gir, tarot doğum kartını hemen öğren. Elle hesaplama yöntemi, 22 kartın anlamı ve 2027 yıl kartın.'
-cards: [4, 13, 17]
-tool: birth-card
 ---
 Doğum kartı, doğum tarihindeki sayıların seni götürdüğü Büyük Arkana kartıdır. Falda çekilmez, hesaplanır ve ömür boyu değişmez. Burcun gibi düşünebilirsin: kaderini yazmaz, ama hangi temaların hayatında tekrar tekrar karşına çıktığını konuşmak için iyi bir başlangıç verir.
 

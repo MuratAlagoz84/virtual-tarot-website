@@ -1,11 +1,9 @@
 ---
 key: new-year
-order: 3
 date: '2026-12-23'
 title: '2027 Yeni Yıl Tarot Açılımı: 12 Ay ve Yıl Kartın'
 h1: '2027 yeni yıl tarot açılımı'
 description: '2027’ye girerken yapabileceğin iki tarot açılımı: altı kartlık yıl eşiği ve 12 aylık düzen. 2027’nin kartı ve kişisel yıl kartın.'
-cards: [11, 2, 17]
 ---
 Yılbaşı, tarot için iyi bir zamandır. Bunun sebebi kartların o gece daha çok bilmesi değil, senin durup düşünmeye daha hazır olman. Aşağıdaki iki açılımı 31 Aralık gecesi, 1 Ocak sabahı ya da ocak ayının sakin bir gününde yapabilirsin.
 

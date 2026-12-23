@@ -1,11 +1,9 @@
 ---
 key: accuracy
-order: 8
 date: '2026-12-23'
 title: 'How Accurate Is Tarot? An Honest Answer (AI Included)'
 h1: 'How accurate is tarot, really?'
 description: 'Can tarot predict the future? Why do readings feel so accurate, and can you trust an AI tarot reading? Honest answers without the hype.'
-cards: [2, 18, 19]
 ---
 The short answer: there is no reliable scientific evidence that tarot can predict the future. Many people still find it useful. Both can be true, because the thing tarot does well is help you think, not forecast.
 

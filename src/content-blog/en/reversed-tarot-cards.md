@@ -1,11 +1,9 @@
 ---
 key: reversed
-order: 6
 date: '2026-12-23'
 title: 'Reversed Tarot Cards: How to Read Them With Ease'
 h1: 'How to read reversed tarot cards'
 description: 'Are reversed tarot cards bad? Five simple ways to read them, the reversals people ask about most and what it means when many appear.'
-cards: [12, 16, 13]
 ---
 A reversed card is one that lands upside down from where you sit. It isn't bad news. Most of the time it shows the same subject turned inward, delayed or overdone. Some reversals are kinder than the upright card.
 

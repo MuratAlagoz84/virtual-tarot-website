@@ -1,11 +1,9 @@
 ---
 key: zodiac
-order: 5
 date: '2026-12-23'
 title: 'Tarot Cards for Zodiac Signs: Which Card Is Yours?'
 h1: 'Tarot cards and zodiac signs'
 description: 'Every zodiac sign has a tarot card, from The Emperor for Aries to The Moon for Pisces. See all 12, the planet cards and what they mean.'
-cards: [4, 8, 18]
 ---
 Every zodiac sign has a partner in the Major Arcana. The matching most readers use today comes from the Golden Dawn, a society founded in England in the late 19th century. Arthur Edward Waite and Pamela Colman Smith, who made the classic 1909 deck, both belonged to it, so you can spot some of the links in the pictures.
 

@@ -1,11 +1,9 @@
 ---
 key: new-year
-order: 3
 date: '2026-12-23'
 title: 'New Year Tarot Spread 2027: 12 Months and Your Year Card'
 h1: 'New Year tarot spread for 2027'
 description: 'Two New Year tarot spreads for 2027: a six-card threshold spread and a 12-month layout. Plus the card of the year and your own year card.'
-cards: [11, 2, 17]
 ---
 New Year is a good time for tarot. The cards don't know more that night, but you're readier to stop and think. Do these spreads on New Year's Eve, on 1 January or on any quiet day in the month.
 

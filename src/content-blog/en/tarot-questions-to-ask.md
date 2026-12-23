@@ -1,11 +1,9 @@
 ---
 key: questions
-order: 4
 date: '2026-12-23'
 title: '60 Tarot Questions to Ask About Love, Career and Yourself'
 h1: '60 tarot questions to ask'
 description: 'Sixty tarot questions you can use today: love, a crush, an ex, career, money and yourself. Plus a simple formula for asking better ones.'
-cards: [2, 6, 11]
 ---
 The same card can guide you or confuse you. The question makes the difference. Use the ones below as they are, or change the details to fit your situation.
 

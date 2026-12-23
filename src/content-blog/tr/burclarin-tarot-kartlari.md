@@ -1,11 +1,9 @@
 ---
 key: zodiac
-order: 5
 date: '2026-12-23'
 title: 'Burçların Tarot Kartları: 12 Burç Hangi Kartla Eşleşir?'
 h1: 'Burçların tarot kartları'
 description: 'Koç’tan Balık’a her burcun tarot kartı hangisi ve neden? 12 burcun Büyük Arkana kartı, elementi, serisi ve kısa yorumu.'
-cards: [4, 8, 18]
 ---
 Her burcun Büyük Arkana'da bir karşılığı vardır. Bugün en çok kullanılan eşleştirme, 19. yüzyılın sonunda İngiltere'de kurulan Altın Şafak (Golden Dawn) topluluğundan gelir. 1909 tarihli klasik destenin yaratıcıları da bu topluluğun üyesiydi, bu yüzden bağlantıların bir kısmını kartların üstünde görebilirsin.
 

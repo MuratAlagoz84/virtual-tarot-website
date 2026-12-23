@@ -1,11 +1,9 @@
 ---
 key: read-yourself
-order: 2
 date: '2026-12-23'
 title: 'How to Read Tarot Cards for Yourself: Beginner Guide'
 h1: 'How to read tarot cards for yourself'
 description: 'Learn to read tarot for yourself in eight steps: ask a clear question, shuffle, lay three cards and read them. With a worked example.'
-cards: [1, 9, 2]
 ---
 You can read tarot for yourself, and you don't need a gift or a perfect memory. You need a clear question, a few quiet minutes and the willingness to say what you see.
 

@@ -1,11 +1,9 @@
 ---
 key: oracle
-order: 9
 date: '2026-12-23'
 title: 'Tarot vs Oracle Cards: What Is the Difference?'
 h1: 'Tarot vs oracle cards'
 description: 'Tarot has 78 cards and a fixed structure. Oracle decks follow their own rules. Compare them, add Lenormand, and choose the deck for you.'
-cards: [2, 17, 0]
 ---
 The short version: a tarot deck always has the same structure, and an oracle deck has whatever structure its creator gave it. Tarot is a shared language. Each oracle deck is its own small dialect.
 

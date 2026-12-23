@@ -1,11 +1,9 @@
 ---
 key: read-yourself
-order: 2
 date: '2026-12-23'
 title: 'Tarot Nasıl Bakılır? Kendi Kendine Tarot Rehberi'
 h1: 'Tarot nasıl bakılır? Kendi kendine adım adım'
 description: 'Tarot nasıl bakılır, kart hangi elle çekilir, ne sıklıkla bakılır? Kendi falına ilk kez bakacaklar için sade bir rehber ve örnek yorum.'
-cards: [1, 9, 2]
 ---
 Kendi falına bakmak için özel bir yeteneğe ihtiyacın yok. 78 kartı ezberlemen de gerekmiyor. İhtiyacın olan şey açık bir soru, birkaç dakikalık sessizlik ve gördüğünü dürüstçe söyleme isteği.
 
