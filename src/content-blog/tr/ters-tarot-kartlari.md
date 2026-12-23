@@ -78,6 +78,6 @@ On kartlık bir açılımda dört beş ters kart olağandır, çünkü karışt�
 
 ## Ters kart kullanmak zorunda mıyım?
 
-Hayır. Birçok deneyimli okuyucu bütün kartları düz okur ve gölge anlamı çevredeki kartlardan çıkarır. Yeni başlıyorsanız ilk bir iki ay yalnızca düz kartlarla çalış, 78 düz anlam oturduğunda tersleri ekleyin. Önemli olan, falın ortasında karar değiştirmemektir.
+Hayır. Birçok deneyimli okuyucu bütün kartları düz okur ve gölge anlamı çevredeki kartlardan çıkarır. Yeni başlıyorsanız ilk bir iki ay yalnızca düz kartlarla çalışın, 78 düz anlam oturduğunda tersleri ekleyin. Önemli olan, falın ortasında karar değiştirmemektir.
 
 Kendi kartınızın ters anlamını [78 kartlık listeden](page:cards) bulabilir, alıştırma için her sabah [günün kartını](page:daily) çekebilirsiniz. Günün kartı ters de gelebilir.

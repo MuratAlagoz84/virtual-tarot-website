@@ -21,7 +21,7 @@ Sonuç iki basamaklıysa rakamlarını bir daha toplarsınız: 1 + 2 = 3, yani [
 
 Sonuç 22 çıkarsa kartınız [Budala](card:0) olur, çünkü Budala destede numarasızdır ve 22 kartlık dizinin hem başında hem sonunda durur.
 
-> Farklı sitelerde farklı sonuç görebilirsiniz. Bazıları her rakamı tek tek toplar. Çoğu zaman aynı aileye ulaşırsınız ama ilk kart değişebilir. Bir yöntem seçin ve ona sadık kal.
+> Farklı sitelerde farklı sonuç görebilirsiniz. Bazıları her rakamı tek tek toplar. Çoğu zaman aynı aileye ulaşırsınız ama ilk kart değişebilir. Bir yöntem seçin ve ona sadık kalın.
 
 ## Doğum kartlarının anlamları
 

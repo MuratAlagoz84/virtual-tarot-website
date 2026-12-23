@@ -24,7 +24,7 @@ Her burcun Büyük Arkana'da bir karşılığı vardır. Bugün en çok kullanı
 | Kova | 20 Ocak – 18 Şubat | [Yıldız](card:17) | Hava, Kılıçlar |
 | Balık | 19 Şubat – 20 Mart | [Ay](card:18) | Su, Kupalar |
 
-Tarihler yıldan yıla bir gün oynayabilir. Sınır günlerinde doğduysanız doğum haritanıza bakman gerekir.
+Tarihler yıldan yıla bir gün oynayabilir. Sınır günlerinde doğduysanız doğum haritanıza bakmanız gerekir.
 
 ## Burç burç kısa yorumlar
 

@@ -50,7 +50,7 @@ Virtual Tarot'taki yapay zekâ yorumu da bu şekilde kullanılmak üzere hazırl
 
 Şunları duyarsanız uzaklaşın:
 
-- "Üzerinde büyü var, kaldırmak için ödeme yapman gerek."
+- "Üzerinde büyü var, kaldırmak için ödeme yapmanız gerek."
 - "Bunu yapmazsanız başına kötü bir şey gelecek."
 - "Kesin olacak, tarih veriyorum."
 - "Doktora gitme" ya da "avukata gerek yok."
