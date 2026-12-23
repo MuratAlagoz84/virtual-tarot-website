@@ -22,7 +22,7 @@ Astro ile üretilen statik site, Vercel'de yayınlanır. Amacı arama trafiğini
 - Ziyaretler: Vercel Web Analytics (çerezsiz, onay penceresi gerekmez). Ülke, sayfa, cihaz ve yönlendiren site Vercel panelindeki Analytics bölümünde.
 - Mağaza tıklamaları orada `/go/ios` ve `/go/android` sayfaları olarak görünür (gerçek sayfa değildir); ülkeye göre süzmek için satıra tıklayın.
 - Android indirmeleri: Play linklerindeki `utm_source=website`, `utm_medium=<sayfa>`, `utm_campaign=site_<dil>` etiketleri Play Console'da ve uygulamanın Firebase Analytics'inde görünür.
-- iOS indirmeleri: App Store Connect > App Analytics. `site.ts` içindeki `APPLE_PT` doluysa dile göre kampanya olarak ayrılır.
+- iOS indirmeleri: App Store Connect > Analytics > Campaigns. Her dil ayrı kampanyadır (`site_tr`, `site_en` …), en az 5 indirmeden sonra listede görünür.
 
 **Koymayın:** uygulamadaki eski (Aralık 2026 öncesi) kart metinleri (biddytarot.com ile aynıydı) ve 1971 U.S. Games baskısı kart görselleri.
 

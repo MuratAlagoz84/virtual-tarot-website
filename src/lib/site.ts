@@ -4,8 +4,8 @@ export const EMAIL = 'capitapps@gmail.com';
 export const DELETION_URL = 'https://muratalagoz84.github.io/virtual-tarot-data-delete/';
 export const APP_STORE_ID = '1511281117';
 export const PLAY_ID = 'com.muratalagoz.tarot12';
-/** App Store Connect > App Analytics > Campaigns bağlantısındaki `pt` değeri. Boşsa linkler etiketsiz çalışır. */
-const APPLE_PT = '';
+/** App Store Connect > App Analytics > Campaigns bağlantısındaki `pt` değeri (gizli değildir). */
+const APPLE_PT = '120624347';
 // İçerik gerçekten değiştiğinde güncelleyin (sitemap lastmod).
 export const CONTENT_DATE = '2026-12-23';
 
@@ -61,7 +61,7 @@ export const og = (id?: number) => `${SITE}/images/og/${id === undefined ? 'defa
 export const shot = (l: Lang, n: number) => `/images/app/${l === 'az' ? 'tr' : l}-${n}.webp`;
 
 /** App Store Connect, indirmeleri `ct` kampanyasıyla gösterir. Kampanya en az 5 indirme alınca görünür; o yüzden yalnız dile göre ayrılır. */
-export const appStore = (l?: string) => `https://apps.apple.com/app/id${APP_STORE_ID}${APPLE_PT && l ? `?pt=${APPLE_PT}&ct=site_${l}&mt=8` : ''}`;
+export const appStore = (l?: string) => l ? `https://apps.apple.com/app/apple-store/id${APP_STORE_ID}?pt=${APPLE_PT}&ct=site_${l}&mt=8` : `https://apps.apple.com/app/id${APP_STORE_ID}`;
 /** Play Console, kurulumları utm bilgisiyle gösterir: hangi sayfa ve dil kurulum getiriyor görülür. */
 export const playStore = (l: string, page: string) =>
   `https://play.google.com/store/apps/details?id=${PLAY_ID}&hl=${l}&referrer=${encodeURIComponent(`utm_source=website&utm_medium=${page}&utm_campaign=site_${l}`)}`;
