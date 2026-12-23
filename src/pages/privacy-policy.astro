@@ -18,7 +18,7 @@ import Layout from '../layouts/Layout.astro';
     <ul>
       <li><strong>Account Information:</strong> Your email address, first name, last name, and (if used) social media profile information when you register or log in.</li>
       <li><strong>Profile Information:</strong> Information you provide during onboarding to personalize your experience: date of birth, gender, relationship status, occupation, and zodiac sign.</li>
-      <li><strong>Communication Information:</strong> Information you share when you contact us for support or feedback.</li>
+      <li><strong>Communication Information:</strong> Information you share when you contact us for support or feedback: your messages, any screenshots you attach, and your email address if you provide it. To help us solve your issue, your app version, device model, language, and subscription status are sent along with your message.</li>
     </ul>
     <h3>B. Information We Collect Automatically:</h3>
     <ul>
@@ -36,10 +36,11 @@ import Layout from '../layouts/Layout.astro';
     </ul>
     <h2>3. AI Interpretations and Third-Party AI Providers</h2>
     <p>We use third-party artificial intelligence models, such as <strong>ChatGPT provided by OpenAI, L.L.C.</strong>, to generate tarot readings and chat responses. This means that your inputs, such as your written questions or data related to your selected cards, are transmitted to OpenAI's servers for the purpose of generating a response. According to OpenAI's API usage policies, data sent via this method is <strong>not</strong> used to train their models by default. However, the processing of your data is also subject to OpenAI's own Privacy Policy and Terms of Service. We recommend that you review these documents.</p>
+    <p><strong>Translation of support messages:</strong> The text of support messages you send us in the app may be transmitted to OpenAI's servers to be translated into Turkish, and our replies may be transmitted to be translated into your language. Your screenshots, name, and email address are not sent for this translation unless you write them in the message text yourself.</p>
     <h2>4. HOW WE SHARE YOUR INFORMATION WITH THIRD PARTIES</h2>
     <p>We never sell your personal information. We only share your information with trusted third-party service providers who help us operate our service, including:</p>
     <ul>
-      <li><strong>Firebase (Google):</strong> For authentication, database, server infrastructure, and analytics services.</li>
+      <li><strong>Firebase (Google):</strong> For authentication, database, server infrastructure, storing support conversations, delivering notifications, and analytics services.</li>
       <li><strong>RevenueCat:</strong> To manage subscriptions and in-app purchases.</li>
       <li><strong>Google Cloud Text-to-Speech (Google LLC):</strong> When you use the audio narration feature, only the generated card interpretation text is sent to synthesize audio playback; when cloud quota is reached or for unsupported languages, speech synthesis runs locally on your device.</li>
       <li><strong>Google AdMob:</strong> To display advertisements (personalized or non-personalized based on your consent) within the app.</li>
