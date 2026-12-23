@@ -3,9 +3,11 @@
 import Layout from '../layouts/Layout.astro';
 import CardGrid from '../components/CardGrid.astro';
 import Cta from '../components/Cta.astro';
+import PostList from '../components/PostList.astro';
 import Draw from '../components/Draw.astro';
 import StoreButtons from '../components/StoreButtons.astro';
-import { APP_STORE_ID, CONTENT_DATE, DELETION_URL, EMAIL, GROUPS, LANGS, POPULAR, SITE, abs, alternates, appStore, cards, extra, fill, groupOf, img, og, path, shot, t, type Lang, type PageType } from '../lib/site';
+import { byKeys, postsForCard } from '../lib/blog';
+import { APP_STORE_ID, BLOG, CONTENT_DATE, DELETION_URL, EMAIL, GROUPS, LANGS, POPULAR, SITE, abs, alternates, appStore, cards, extra, fill, groupOf, img, og, path, shot, t, type Lang, type PageType } from '../lib/site';
 
 export function getStaticPaths() {
   const out: any[] = [];
@@ -77,6 +79,7 @@ const both = c && ([
       <section class="b t"><div class="wrap"><h2>{s.ui.shots}</h2>
         <div class="shots" tabindex="0" role="group" aria-label={s.ui.shots}>{[2, 3, 4, 5, 6].map((n) => <img src={shot(lang, n)} alt={s.home.features[n - 1][0]} width="480" height="1043" loading="lazy" />)}</div>
       </div></section>
+      {s.blog && <section class="b wrap"><h2>{s.blog.homeH}</h2><PostList lang={lang} items={byKeys(lang, ['birth-card', 'new-year', 'read-yourself'])} /><p><a href={BLOG[lang]}>{s.blog.all}</a></p></section>}
       <section class="b wrap faq"><h2>{s.home.faqH}</h2>{s.home.faq.map(([q, a]: string[]) => <details><summary>{q}</summary><p>{a}</p></details>)}</section>
       <div class="wrap"><Cta lang={lang} page="home_end" title={s.cta[0]} text={s.cta[1]} n={2} /></div>
     </main>
@@ -129,6 +132,7 @@ const both = c && ([
         </article>
       </div>
       <Cta lang={lang} page="card" title={fill(s.cardCta[0], vars!)} text={s.cardCta[1]} n={1} />
+      {s.blog && <><h2>{s.blog.more}</h2><PostList lang={lang} items={postsForCard(lang, c.id)} /></>}
       <h2>{s.ui.related}</h2><CardGrid lang={lang} ids={related!} />
       <nav class="pn" aria-label={s.nav.cards}>
         <a href={path(lang, 'cards', (c.id + 77) % 78)} rel="prev"><small>{s.ui.prev}</small>{all[(c.id + 77) % 78].name}</a>
@@ -144,6 +148,7 @@ const both = c && ([
       <h2>{s.daily.howH}</h2><ol>{s.daily.how.map((x: string) => <li>{x}</li>)}</ol>
       <Cta lang={lang} page="daily" title={s.cta[0]} text={s.cta[1]} n={1} />
       <h2>{s.home.popularH}</h2><CardGrid lang={lang} ids={POPULAR} />
+      {s.blog && <><h2>{s.blog.more}</h2><PostList lang={lang} items={byKeys(lang, ['read-yourself', 'birth-card', 'reversed'])} /></>}
     </main>
   )}
 
@@ -157,6 +162,7 @@ const both = c && ([
           <tbody>{idsOf(g).map((i) => <tr><td><a href={path(lang, 'cards', i)}>{all[i].name}</a></td><td>{all[i].up.yesno}</td><td>{all[i].rev.yesno}</td></tr>)}</tbody></table><br /></div>
       ))}
       <Cta lang={lang} page="yesno" title={s.cta[0]} text={s.cta[1]} n={3} />
+      {s.blog && <><h2>{s.blog.more}</h2><PostList lang={lang} items={byKeys(lang, ['questions', 'accuracy', 'reversed'])} /></>}
     </main>
   )}
 
@@ -168,6 +174,7 @@ const both = c && ([
       ))}
       <Cta lang={lang} page="spreads" title={s.cta[0]} text={s.cta[1]} n={5} />
       <p><a href={path(lang, 'cards')}>{s.ui.allCards}</a></p>
+      {s.blog && <><h2>{s.blog.more}</h2><PostList lang={lang} items={byKeys(lang, ['love-spread', 'new-year', 'questions'])} /></>}
     </main>
   )}
 

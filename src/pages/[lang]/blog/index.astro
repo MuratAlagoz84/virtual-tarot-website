@@ -1,0 +1,22 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import PostList from '../../../components/PostList.astro';
+import Cta from '../../../components/Cta.astro';
+import { BLOG, LANGS, abs, path, t, type Lang } from '../../../lib/site';
+import { posts } from '../../../lib/blog';
+export const getStaticPaths = () => LANGS.filter((l) => BLOG[l]).map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const s = t(lang);
+const alts = LANGS.filter((l) => BLOG[l]).map((l) => ({ lang: l, path: BLOG[l]! }));
+const list = posts(lang);
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'Blog', name: s.blog.h1, url: abs(BLOG[lang]!), inLanguage: lang, blogPost: list.map((p) => ({ '@type': 'BlogPosting', headline: p.h1, url: abs(p.href), datePublished: p.date })) }];
+---
+<Layout title={s.blog.title} description={s.blog.desc} lang={lang} alts={alts} current="blog" page="blog" jsonld={jsonld}>
+  <main class="wrap" style="padding-block:2rem">
+    <h1>{s.blog.h1}</h1>
+    <p class="lead">{s.blog.intro}</p>
+    <PostList lang={lang} items={list} level="h2" />
+    <Cta lang={lang} page="blog" title={s.cta[0]} text={s.cta[1]} n={1} />
+    <p><a href={path(lang, 'cards')}>{s.ui.allCards}</a></p>
+  </main>
+</Layout>

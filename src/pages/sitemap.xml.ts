@@ -1,9 +1,10 @@
+import { articles } from '../lib/blog';
 import { BLOG, CONTENT_DATE, LANGS, POSTS, abs, cards, path, type PageType } from '../lib/site';
 const TYPES: PageType[] = ['home', 'cards', 'daily', 'yesno', 'spreads', 'support'];
 export const GET = () => {
   const urls = [
     ...LANGS.flatMap((l) => [...TYPES.map((p) => path(l, p)), ...cards(l).map((c) => path(l, 'cards', c.id))]),
-    ...Object.values(BLOG), ...Object.values(POSTS),
+    ...Object.values(BLOG), ...Object.values(POSTS), ...articles.map((p) => p.href),
     '/privacy-policy/', '/tr/privacy-policy/', '/terms-of-use/',
   ] as string[];
   const body = urls.map((u) => `<url><loc>${abs(u)}</loc><lastmod>${CONTENT_DATE}</lastmod></url>`).join('\n');

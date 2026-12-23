@@ -1,0 +1,15 @@
+---
+import { cards, img, type Lang } from '../lib/site';
+import type { Post } from '../lib/blog';
+interface Props { lang: Lang; items: Post[]; level?: 'h2' | 'h3' }
+const { lang, items, level: H = 'h3' } = Astro.props;
+---
+<ul class="posts">
+  {items.map((p) => (
+    <li><a href={p.href}>
+      <span class="fan" aria-hidden="true">{p.cards.slice(0, 3).map((id) => <img src={img(id, true)} alt="" width="180" height="309" loading="lazy" decoding="async" />)}</span>
+      <H>{p.h1}</H>
+      <p>{p.description}</p>
+    </a></li>
+  ))}
+</ul>

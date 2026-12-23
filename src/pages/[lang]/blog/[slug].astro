@@ -1,0 +1,39 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import PostList from '../../../components/PostList.astro';
+import BirthCard from '../../../components/BirthCard.astro';
+import Cta from '../../../components/Cta.astro';
+import { BLOG, SITE, abs, img, path, t, type Lang } from '../../../lib/site';
+import { articles, postAlts, posts, resolve, type Post } from '../../../lib/blog';
+export const getStaticPaths = () => articles.map((post) => ({ params: { lang: post.lang, slug: post.href.split('/').at(-2) }, props: { post } }));
+const { post } = Astro.props as { post: Post };
+const lang = post.lang as Lang;
+const s = t(lang);
+const html = resolve(post.html, lang);
+const image = `${SITE}/images/og/blog-${post.key}.jpg`;
+const others = posts(lang).filter((p) => p.key !== post.key);
+const at = others.findIndex((p) => p.order > post.order);
+const next = [...others.slice(Math.max(at, 0)), ...others].slice(0, 3);
+const crumbs = [[s.ui.home, path(lang, 'home')], [s.nav.blog, BLOG[lang]!], [post.h1, post.href]];
+const org = { '@id': `${SITE}/#org` };
+const jsonld = [
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(p) })) },
+  { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.h1, description: post.description, image, datePublished: post.date, dateModified: post.date, inLanguage: lang, mainEntityOfPage: abs(post.href), author: org, publisher: org },
+];
+const date = new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(post.date));
+---
+<Layout title={post.title} description={post.description} lang={lang} alts={postAlts(post.key)} image={image} current="blog" page="blog" ogType="article" jsonld={jsonld}>
+  <nav class="crumbs wrap" aria-label={s.ui.home}><ol>{crumbs.map(([name, p], i) => <li>{i < 2 ? <a href={p}>{name}</a> : <span aria-current="page">{name}</span>}</li>)}</ol></nav>
+  <main class="wrap">
+    <article class="post">
+      <h1>{post.h1}</h1>
+      <p class="meta">{s.blog.author} · <time datetime={post.date}>{date}</time> · {s.blog.minutes.replace('{m}', String(post.minutes))}</p>
+      {post.tool === 'birth-card' ? <div class="lead-in"><BirthCard lang={lang} /></div> : <div class="posthero lead-in" aria-hidden="true">{post.cards.map((id) => <img src={img(id)} alt="" width="385" height="660" />)}</div>}
+      <nav class="toc" aria-label={s.blog.toc}><strong>{s.blog.toc}</strong><ol>{post.toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></nav>
+      <div class="body" set:html={html} />
+    </article>
+    <Cta lang={lang} page="blog" title={s.cta[0]} text={s.cta[1]} n={1} />
+    <h2>{s.blog.more}</h2>
+    <PostList lang={lang} items={next} />
+  </main>
+</Layout>

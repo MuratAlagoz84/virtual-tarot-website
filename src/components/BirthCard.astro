@@ -1,0 +1,40 @@
+---
+// Doğum kartı hesaplayıcı: gün + ay + yıl toplanır, rakamlar 22 veya altına inene kadar toplanır. 22 = Budala.
+import { cards, img, path, t, type Lang } from '../lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const b = t(lang).blog.birth;
+const data = cards(lang).slice(0, 22).map((c) => ({ n: c.name, k: c.up.keywords, i: img(c.id), h: path(lang, 'cards', c.id) }));
+---
+<form class="draw birth" data-birth={JSON.stringify({ data, one: b.one, two: b.two, year: b.year })}>
+  <h2>{b.h}</h2>
+  <p><label for="bd">{b.label}</label></p>
+  <p class="row"><input id="bd" type="date" min="1900-01-01" max="2100-12-31" required /><button class="btn">{b.btn}</button></p>
+  <div class="bres" aria-live="polite"></div>
+  <p class="priv">{b.privacy}</p>
+</form>
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-birth]')!;
+  const { data, one, two, year } = JSON.parse(form.dataset.birth!);
+  const sum = (n: number) => [...String(n)].reduce((a, d) => a + +d, 0);
+  const major = (n: number) => { while (n > 22) n = sum(n); return n; };
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const [y, m, d] = form.querySelector('input')!.value.split('-').map(Number);
+    if (!y || !m || !d) return;
+    const first = major(sum(y + m + d));
+    const chain = [first];
+    while (chain.at(-1)! > 9) chain.push(sum(chain.at(-1)!));
+    const now = new Date().getFullYear() + (new Date().getMonth() === 11 ? 1 : 0);
+    const card = (n: number, label: string) => {
+      const c = data[n % 22];
+      const a = document.createElement('a'); a.href = c.h;
+      const im = new Image(385, 660); im.src = c.i; im.alt = '';
+      const small = document.createElement('small'); small.textContent = label;
+      const strong = document.createElement('strong'); strong.textContent = c.n;
+      const span = document.createElement('span'); span.textContent = c.k;
+      a.append(im, small, strong, span); return a;
+    };
+    form.querySelector('.bres')!.replaceChildren(...chain.map((n, i) => card(n, i ? two : one)), card(major(sum(now + m + d)), year.replace('%y', String(now))));
+  });
+</script>
