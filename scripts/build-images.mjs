@@ -2,7 +2,7 @@
 // Kullanım: node scripts/build-images.mjs [tarot repo yolu]
 // Kart taramaları 1909 baskısıdır ve kamu malıdır (tarot/docs/card_artwork_license.md).
 import sharp from 'sharp';
-import { readFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { homedir } from 'node:os';
 
 const app = process.argv[2] ?? `${homedir()}/StudioProjects/tarot`;
@@ -13,6 +13,13 @@ for (const d of ['cards', 'og', 'app']) mkdirSync(`${out}/${d}`, { recursive: tr
 const icon = await sharp(`${app}/store_assets/play/yedek/cur_icon.png`).resize(512).png().toBuffer();
 await sharp(icon).resize(180).png().toFile('public/apple-touch-icon.png');
 await sharp(icon).resize(192).png().toFile(`${out}/icon.png`);
+await sharp(icon).resize(96).png({ palette: true }).toFile('public/favicon.png');
+// .ico: tek 48x48 PNG içeren en basit kapsayıcı.
+const ico = await sharp(icon).resize(48).png({ palette: true }).toBuffer();
+const head = Buffer.alloc(22);
+head.writeUInt16LE(1, 2); head.writeUInt16LE(1, 4); head[6] = 48; head[7] = 48;
+head.writeUInt16LE(1, 10); head.writeUInt16LE(32, 12); head.writeUInt32LE(ico.length, 14); head.writeUInt32LE(22, 18);
+writeFileSync('public/favicon.ico', Buffer.concat([head, ico]));
 
 const bg = Buffer.from(`<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#6a3fb5"/><stop offset="1" stop-color="#2a1458"/></radialGradient></defs><rect width="1200" height="630" fill="url(#g)"/><text x="600" y="600" text-anchor="middle" font-family="Georgia,serif" font-size="34" fill="#f3d27a">virtualtarotapp.com</text></svg>`);
 const card = (id, h) => sharp(`${app}/images/m${id}.jpg`).resize({ height: h }).toBuffer();

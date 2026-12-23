@@ -38,7 +38,8 @@ const ld = [
   {alts.map((a) => <link rel="alternate" hreflang={HREFLANG[a.lang] ?? a.lang} href={abs(a.path)} />)}
   {xdefault && <link rel="alternate" hreflang="x-default" href={abs(xdefault.path)} />}
   <meta name="apple-itunes-app" content={`app-id=${APP_STORE_ID}`} />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" href="/favicon.png" sizes="96x96" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="theme-color" content="#2a1458" />
   <meta property="og:type" content={ogType} />
