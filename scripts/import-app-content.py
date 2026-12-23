@@ -6,7 +6,8 @@ Kullanım: python3 scripts/import-app-content.py [tarot repo yolu]
 Uygulamadaki eski uzun yorumlar biddytarot.com metniyle aynıydı; kart metinleri
 Aralık 2026'da 15 dilde özgün olarak yeniden yazıldı. Uygulamanın daha eski bir
 sürümünden aktarmayın. Metin hatası bulursanız burada değil uygulamada düzeltin.
-Tek istisna tr-duzeltmeler.json: uygulamada "sen" diyen "Kartın dersi" satırlarının "siz" hâli.
+Tek istisna tr-duzeltmeler.json: "Kartın dersi" satırlarının "siz" hâli ve özgün anahtar kelimeler.
+Uygulama da aynı metinlere geçince dosya zararsızca etkisiz kalır.
 Kart adı değişirse adres de değişir: betik bunu yazar, vercel.json'a yönlendirme ekleyin.
 """
 import glob, json, os, re, sys, unicodedata
@@ -69,8 +70,9 @@ for lang, d in sorted(data.items()):
         for k, src in FIELDS.items(): c['up'][k], c['rev'][k] = clean(d[src][i]), clean(d[src][i + 78])
         if lang == 'tr':
             for s in (c['up'], c['rev']):
-                if s['lesson'] not in TR_FIX: print('tr-duzeltmeler.json içinde yok, hitabı kontrol edin:', i, s['lesson'])
-                for k in ('lesson', 'keywords'): s[k] = TR_FIX.get(s[k], s[k])
+                for k in ('lesson', 'keywords'):
+                    if s[k] not in TR_FIX and s[k] not in TR_FIX.values(): print('tr-duzeltmeler.json içinde yok, kontrol edin:', i, k, s[k])
+                    s[k] = TR_FIX.get(s[k], s[k])
         c['meaning'] = paras(d['tarotCardGeneralMeanings'][i])
         c.update(reading(d['tarotCardGeneralInterpretation'][i]))
         c['up']['text'], c['rev']['text'] = clean(d['tarotCardDefinitionsStraight'][i]), clean(d['tarotCardDefinitionsReversed'][i])
