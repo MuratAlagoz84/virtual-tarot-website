@@ -5,7 +5,7 @@ title: 'Burçların Tarot Kartları: 12 Burç Hangi Kartla Eşleşir?'
 h1: 'Burçların tarot kartları'
 description: 'Koç’tan Balık’a her burcun tarot kartı hangisi ve neden? 12 burcun Büyük Arkana kartı, elementi, serisi ve kısa yorumu.'
 ---
-Her burcun Büyük Arkana'da bir karşılığı vardır. Bugün en çok kullanılan eşleştirme, 19. yüzyılın sonunda İngiltere'de kurulan Altın Şafak (Golden Dawn) topluluğundan gelir. 1909 tarihli klasik destenin yaratıcıları da bu topluluğun üyesiydi, bu yüzden bağlantıların bir kısmını kartların üstünde görebilirsin.
+Her burcun Büyük Arkana'da bir karşılığı vardır. Bugün en çok kullanılan eşleştirme, 19. yüzyılın sonunda İngiltere'de kurulan Altın Şafak (Golden Dawn) topluluğundan gelir. 1909 tarihli klasik destenin yaratıcıları da bu topluluğun üyesiydi, bu yüzden bağlantıların bir kısmını kartların üstünde görebilirsiniz.
 
 ## 12 burç ve tarot kartları
 
@@ -24,17 +24,17 @@ Her burcun Büyük Arkana'da bir karşılığı vardır. Bugün en çok kullanı
 | Kova | 20 Ocak – 18 Şubat | [Yıldız](card:17) | Hava, Kılıçlar |
 | Balık | 19 Şubat – 20 Mart | [Ay](card:18) | Su, Kupalar |
 
-Tarihler yıldan yıla bir gün oynayabilir. Sınır günlerinde doğduysan doğum haritana bakman gerekir.
+Tarihler yıldan yıla bir gün oynayabilir. Sınır günlerinde doğduysanız doğum haritanıza bakman gerekir.
 
 ## Burç burç kısa yorumlar
 
 ### Koç: İmparator
 
-Kartta tahtın üzerindeki koç başlarını görebilirsin. İkisi de başlatır ve yön verir. Fark şu: Koç hızla girer, İmparator kalıp düzen kurar. Kart sana ikinci yarıyı hatırlatır.
+Kartta tahtın üzerindeki koç başlarını görebilirsiniz. İkisi de başlatır ve yön verir. Fark şu: Koç hızla girer, İmparator kalıp düzen kurar. Kart size ikinci yarıyı hatırlatır.
 
 ### Boğa: Aziz
 
-Boğa güvendiği şeye bağlanır, Aziz de geleneği korur. Kartın sorusu şudur: Bu alışkanlık seni taşıyor mu, yoksa sadece tanıdık olduğu için mi duruyor?
+Boğa güvendiği şeye bağlanır, Aziz de geleneği korur. Kartın sorusu şudur: Bu alışkanlık sizi taşıyor mu, yoksa sadece tanıdık olduğu için mi duruyor?
 
 ### İkizler: Aşıklar
 
@@ -66,15 +66,15 @@ Uçlarda gezen Yay'a ölçüyü anlatan bir kart düşmesi tesadüf değil. Mele
 
 ### Oğlak: Şeytan
 
-Oğlak çalışır, kurar, yükselir. Şeytan kartı ise bunun bedelini sorar: Hedefin mi sana ait, sen mi hedefine aitsin? Kartta zincirler bol durur, istenirse çıkar.
+Oğlak çalışır, kurar, yükselir. Şeytan kartı ise bunun bedelini sorar: Hedefiniz mi size ait, siz mi hedefinize aitsiniz? Kartta zincirler bol durur, istenirse çıkar.
 
 ### Kova: Yıldız
 
-Kova insanlığa su taşır, Yıldız'daki figür de suyu toprağa ve göle döker. Gelecek umudu ikisinde de ortaktır. Kart, uzaktaki ideali bugünkü küçük adımla buluşturmanı ister.
+Kova insanlığa su taşır, Yıldız'daki figür de suyu toprağa ve göle döker. Gelecek umudu ikisinde de ortaktır. Kart, uzaktaki ideali bugünkü küçük adımla buluşturmanızı ister.
 
 ### Balık: Ay
 
-Ay, rüyaların ve belirsizliğin kartıdır. Balık bu suda rahat yüzer. Dersi, hissettiğin her şeyin gerçek olmayabileceğini kabul etmektir.
+Ay, rüyaların ve belirsizliğin kartıdır. Balık bu suda rahat yüzer. Dersi, hissettiğiniz her şeyin gerçek olmayabileceğini kabul etmektir.
 
 ## Gezegenlerin kartları
 
@@ -91,10 +91,10 @@ Geri kalan on Büyük Arkana kartı gezegenlerle eşleşir. Uranüs, Neptün ve 
 - Neptün: [Asılan Adam](card:12)
 - Plüton: [Mahkeme](card:20)
 
-## Bir falda burç kartın çıkarsa
+## Bir falda burç kartınız çıkarsa
 
-O konumu kendin hakkında oku. Örneğin bir ilişki açılımında "engel" konumuna kendi burç kartın geldiyse, konu karşındaki kişiden çok senin alışkanlığın olabilir. Karşındakinin burç kartı çıktıysa açılım ondan söz ediyor olabilir.
+O konumu kendiniz hakkında okuyun. Örneğin bir ilişki açılımında "engel" konumuna kendi burç kartınız geldiyse, konu karşınızdaki kişiden çok sizin alışkanlığınız olabilir. Karşınızdakinin burç kartı çıktıysa açılım ondan söz ediyor olabilir.
 
-Yükselen burcunun ve Ay burcunun kartlarına da bakabilirsin. Üçü yan yana gelince küçük bir portre çıkar: Güneş burcun kim olduğun, Ay burcun ne hissettiğin, yükselenin dışarıdan nasıl göründüğündür.
+Yükselen burcunuzun ve Ay burcunuzun kartlarına da bakabilirsiniz. Üçü yan yana gelince küçük bir portre çıkar: Güneş burcunuz kim olduğunuz, Ay burcunuz ne hissettiğiniz, yükseleniniz dışarıdan nasıl göründüğünüzdür.
 
-Doğum tarihinden hesaplanan kart ise başka bir sistemdir. Onu [doğum kartı hesaplayıcısıyla](post:birth-card) öğrenebilirsin.
+Doğum tarihinizden hesaplanan kart ise başka bir sistemdir. Onu [doğum kartı hesaplayıcısıyla](post:birth-card) öğrenebilirsiniz.

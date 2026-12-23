@@ -5,7 +5,7 @@ title: 'Tarot Aşk Açılımı: 4 Düzen ve Aşkı Anlatan Kartlar'
 h1: 'Tarot aşk açılımı nasıl yapılır?'
 description: 'Üç kartlık aşk açılımı, ilişki açılımı, eski sevgili ve yalnızlar için düzenler. Aşkı anlatan kartlar ve örnek yorum bir arada.'
 ---
-Aşk falı, tarotta en çok bakılan faldır ve en kolay yanlış okunanıdır. Çünkü cevabı duymak istediğimiz gibi duyarız. Aşağıdaki dört düzen, seni "seviyor mu, sevmiyor mu" döngüsünden çıkarıp gerçekten işe yarayan bir yere götürür.
+Aşk falı, tarotta en çok bakılan faldır ve en kolay yanlış okunanıdır. Çünkü cevabı duymak istediğimiz gibi duyarız. Aşağıdaki dört düzen, sizi "seviyor mu, sevmiyor mu" döngüsünden çıkarıp gerçekten işe yarayan bir yere götürür.
 
 ## 1. Üç kartlık aşk açılımı
 
@@ -19,7 +19,7 @@ En hızlısı. Hem yeni tanışmalar hem uzun ilişkiler için çalışır.
 
 ## 2. Beş kartlık ilişki açılımı
 
-Bir ilişkin varsa ve bir şey yerine oturmuyorsa bunu kullan.
+Bir ilişkiniz varsa ve bir şey yerine oturmuyorsa bunu kullanın.
 
 1. İlişkinin bugünkü hâli
 2. Bizi bir arada tutan
@@ -27,11 +27,11 @@ Bir ilişkin varsa ve bir şey yerine oturmuyorsa bunu kullan.
 4. Konuşulmayan
 5. İyi gelecek adım
 
-Dördüncü kartı açtığında hemen yorum yapma. İlk aklına gelen konu, büyük ihtimalle konuşulmayan konudur.
+Dördüncü kartı açtığınızda hemen yorum yapmayın. İlk aklınıza gelen konu, büyük ihtimalle konuşulmayan konudur.
 
 ## 3. Eski sevgili açılımı
 
-Bu düzen "dönecek mi" sorusuna değil, senin nerede durduğuna bakar.
+Bu düzen "dönecek mi" sorusuna değil, sizin nerede durduğunuza bakar.
 
 1. O ilişkiden bende kalan
 2. Hâlâ beklediğim
@@ -39,7 +39,7 @@ Bu düzen "dönecek mi" sorusuna değil, senin nerede durduğuna bakar.
 4. Bırakırsam açılacak yer
 5. Şimdi kendim için yapabileceğim
 
-Geri dönmeyi düşünüyorsan altıncı bir kart ekle: "Geri dönsek gerçekten ne farklı olurdu?"
+Geri dönmeyi düşünüyorsanız altıncı bir kart ekleyin: "Geri dönsek gerçekten ne farklı olurdu?"
 
 ## 4. Yalnızlar için açılım
 
@@ -72,18 +72,18 @@ Bu kartlar ilişkinin biteceğini söylemez. Dikkat isteyen yeri gösterir.
 - [Kupaların Sekizlisi](card:43): Duygusal olarak uzaklaşma, daha derinini arama.
 - [Yıkılan Kule](card:16): Artık saklanamayan bir gerçek.
 
-Kötü davranış gördüğün ya da korktuğun bir ilişkideysen cevabı kartlarda arama. Güvendiğin birine ya da bir uzmana ulaş.
+Kötü davranış gördüğünüz ya da korktuğunuz bir ilişkideyseniz cevabı kartlarda aramayın. Güvendiğiniz birine ya da bir uzmana ulaşın.
 
 ## Örnek yorum
 
 Soru: "Altı aylık ilişkimizde neden uzaklaştık?" Üç kart: Ben [Asaların Onlusu](card:31), karşımdaki [Kupaların Prensi](card:46), aramızdaki [Kılıçların Dörtlüsü](card:53).
 
-Sen fazla yük taşıyor, yorgun geliyorsun. Karşındaki ise duygusunu gösterecek, oyun oynayacak bir alan arıyor. Aranızda duran kart dinlenmeyi anlatıyor. Yani sorun sevginin bitmesi değil, yorgunluk gibi görünüyor. Atılacak adım da büyük bir konuşma değil, telefonsuz ve plansız bir akşam olabilir.
+Siz fazla yük taşıyor, yorgun geliyorsunuz. Karşınızdaki ise duygusunu gösterecek, oyun oynayacak bir alan arıyor. Aranızda duran kart dinlenmeyi anlatıyor. Yani sorun sevginin bitmesi değil, yorgunluk gibi görünüyor. Atılacak adım da büyük bir konuşma değil, telefonsuz ve plansız bir akşam olabilir.
 
 ## Aşk falına bakarken üç kural
 
-1. **Aynı gece iki kez bakma.** İkinci fal, ilkini susturmak içindir.
-2. **Karşındaki için kesin konuşma.** Onun kartı, senin gördüğün enerjidir, onun itirafı değil.
-3. **Bir adımla bitir.** Falın sonunda yapacağın tek küçük şeyi yaz.
+1. **Aynı gece iki kez bakmayın.** İkinci fal, ilkini susturmak içindir.
+2. **Karşınızdaki için kesin konuşmayın.** Onun kartı, sizin gördüğünüz enerjidir, onun itirafı değil.
+3. **Bir adımla bitirin.** Falın sonunda yapacağınız tek küçük şeyi yazın.
 
-Ne soracağını bilemiyorsan [60 tarot sorusunun](post:questions) ilk otuzu aşk ve eski sevgili üzerine. Farklı düzenler için de [tüm açılımlara](page:spreads) göz atabilirsin.
+Ne soracağınızı bilemiyorsanız [60 tarot sorusunun](post:questions) ilk otuzu aşk ve eski sevgili üzerine. Farklı düzenler için de [tüm açılımlara](page:spreads) göz atabilirsiniz.

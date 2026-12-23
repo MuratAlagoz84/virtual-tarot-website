@@ -12,7 +12,8 @@ Astro ile üretilen statik site, Vercel'de yayınlanır. Amacı arama trafiğini
 
 - `src/lib/site.ts`: diller, adresler, mağaza bağlantıları. Yeni dil veya sayfa buradan başlar.
 - `src/i18n/site/<dil>.json`: arayüz ve sayfa metinleri.
-- `src/data/cards/<dil>.json`: otomatik üretilir, elle düzenlemeyin; düzeltmeyi uygulamadaki metinde yapıp yeniden aktarın.
+- `src/data/cards/<dil>.json`: otomatik üretilir, elle düzenlemeyin; düzeltmeyi uygulamadaki metinde yapıp yeniden aktarın. Tek istisna `scripts/tr-duzeltmeler.json`: Türkçe "Kartın dersi" satırlarının "siz" hâli.
+- Hitap: Türkçe ve Azerice "siz", Almanca "du". Kart metinleri, arayüz ve blog aynı hitabı kullanır.
 - `src/content-blog/<dil>/<adres>.md`: blog yazıları. Aynı `key` dillerdeki yazıları eşler; sıra, kapak kartları ve araç `src/content-blog/keys.json` içindedir. `[](card:13)` gibi boş metinli bağlantıya kartın ya da sayfanın adı yazılır. Birden çok yazıyı tek metinden eklemek için: `scripts/blog-split.py`. Kart ve sayfa bağlantıları `[Ölüm](card:13)`, `[açılımlar](page:spreads)`, `[yazı](post:reversed)` biçiminde yazılır; yanlış bağlantı derlemeyi durdurur. Yeni yazıdan sonra `build-images.mjs` çalıştırın (paylaşım görseli).
 - Yılda bir: `yeni-yil-tarot-acilimi.md` ve `new-year-tarot-spread.md` içindeki yılı ve yıl kartını güncelleyin, adresi değiştirmeyin.
 - İçerik değişince `site.ts` içindeki `CONTENT_DATE` tarihini güncelleyin.

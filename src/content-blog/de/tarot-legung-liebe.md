@@ -5,7 +5,7 @@ title: "Tarot-Legung Liebe: 4 Legungen für Paare, Singles und Ex"
 h1: "Tarot-Legungen für die Liebe"
 description: "Vier Tarot-Legungen für die Liebe: drei Karten, Beziehung, Ex und Single. Mit typischen Liebeskarten und einer Beispieldeutung."
 ---
-Liebeslegungen sind am beliebtesten und am leichtesten falsch zu lesen, denn wir hören gern, was wir hoffen. Diese vier Legungen holen Sie aus dem „Er liebt mich, er liebt mich nicht“ heraus.
+Liebeslegungen sind am beliebtesten und am leichtesten falsch zu lesen, denn wir hören gern, was wir hoffen. Diese vier Legungen holen dich aus dem „Er liebt mich, er liebt mich nicht“ heraus.
 
 ## 1. Drei Karten für die Liebe
 
@@ -23,7 +23,7 @@ Die dritte Karte wiegt am meisten. Auch zwei wunderbare Menschen können etwas S
 4. Was unausgesprochen bleibt
 5. Ein Schritt, der guttäte
 
-Warten Sie bei der vierten Karte kurz. Das erste Thema, das Ihnen einfällt, ist vermutlich das gemiedene.
+Warte bei der vierten Karte kurz. Das erste Thema, das dir einfällt, ist vermutlich das gemiedene.
 
 ## 3. Legung nach einer Trennung
 
@@ -56,18 +56,18 @@ Warten Sie bei der vierten Karte kurz. Das erste Thema, das Ihnen einfällt, ist
 
 Schwierige Karten kündigen keine Trennung an. [](card:52) zeigt eine Verletzung, die Worte braucht. [](card:40) zeigt den Blick auf das Verlorene. [](card:43) zeigt inneren Abstand.
 
-Wenn Sie Angst vor Ihrem Partner haben oder verletzt werden, suchen Sie die Antwort nicht in den Karten. Wenden Sie sich an eine Vertrauensperson oder eine Beratungsstelle.
+Wenn du Angst vor deinem Partner hast oder verletzt wirst, suche die Antwort nicht in den Karten. Wende dich an eine Vertrauensperson oder eine Beratungsstelle.
 
 ## Beispiel
 
 „Warum haben wir uns entfernt?“ Ich: [](card:31). Du: [](card:46). Wir: [](card:53).
 
-Sie kommen überlastet an. Der andere sucht Leichtigkeit und Raum für Gefühle. Dazwischen liegt eine Karte der Ruhe. Es fehlt wohl nicht an Liebe, sondern an Kraft. Ein Abend ohne Handy hilft vielleicht mehr als ein Grundsatzgespräch.
+Du kommst überlastet an. Der andere sucht Leichtigkeit und Raum für Gefühle. Dazwischen liegt eine Karte der Ruhe. Es fehlt wohl nicht an Liebe, sondern an Kraft. Ein Abend ohne Handy hilft vielleicht mehr als ein Grundsatzgespräch.
 
 ## Drei Regeln
 
 1. Nicht zweimal am selben Abend legen.
-2. Nicht für den anderen sprechen: Seine Karte zeigt, was Sie wahrnehmen.
+2. Nicht für den anderen sprechen: Seine Karte zeigt, was du wahrnimmst.
 3. Mit einer einzigen kleinen Handlung enden.
 
-Ihnen fehlt die Frage? Hier sind [](post:questions).
+Dir fehlt die Frage? Hier sind [](post:questions).

@@ -3,15 +3,15 @@ key: rauhnaechte
 date: '2026-12-23'
 title: "Tarot in den Rauhnächten: Legung für 12 Monate 2027"
 h1: "Tarot in den Rauhnächten"
-description: "Zwölf Rauhnächte, zwölf Karten: So legen Sie Tarot zwischen den Jahren. Mit Monatstabelle, Jahreskarte 2027 und Fragen für jede Nacht."
+description: "Zwölf Rauhnächte, zwölf Karten: So legst du Tarot zwischen den Jahren. Mit Monatstabelle, Jahreskarte 2027 und Fragen für jede Nacht."
 ---
-Die Rauhnächte sind die zwölf Nächte zwischen Weihnachten und Dreikönig. Im Brauchtum steht jede Nacht für einen Monat des kommenden Jahres. Dazu passt Tarot gut: jeden Abend eine Karte, ein Satz, und am Ende liegt ein ganzes Jahr vor Ihnen.
+Die Rauhnächte sind die zwölf Nächte zwischen Weihnachten und Dreikönig. Im Brauchtum steht jede Nacht für einen Monat des kommenden Jahres. Dazu passt Tarot gut: jeden Abend eine Karte, ein Satz, und am Ende liegt ein ganzes Jahr vor dir.
 
 ## Wann beginnen die Rauhnächte?
 
-Meist zählt man ab der Nacht vom 24. auf den 25. Dezember bis zur Nacht vom 4. auf den 5. Januar. In manchen Gegenden beginnt man eine Nacht später und endet am 6. Januar, andere fangen schon zur Wintersonnenwende an. Es gibt keine einzig richtige Zählung. Entscheiden Sie sich für eine.
+Meist zählt man ab der Nacht vom 24. auf den 25. Dezember bis zur Nacht vom 4. auf den 5. Januar. In manchen Gegenden beginnt man eine Nacht später und endet am 6. Januar, andere fangen schon zur Wintersonnenwende an. Es gibt keine einzig richtige Zählung. Entscheide dich für eine.
 
-Sie haben den Anfang verpasst? Ziehen Sie die fehlenden Karten einfach nach.
+Du hast den Anfang verpasst? Ziehe die fehlenden Karten einfach nach.
 
 ## Eine Karte pro Nacht
 
@@ -30,24 +30,24 @@ Sie haben den Anfang verpasst? Ziehen Sie die fehlenden Karten einfach nach.
 | 11. (3./4.1.) | November | Was will still werden? |
 | 12. (4./5.1.) | Dezember | Was vollendet sich? |
 
-## So gehen Sie vor
+## So gehst du vor
 
-1. Mischen Sie abends und stellen Sie die Frage der Nacht.
-2. Ziehen Sie eine Karte und betrachten Sie zuerst das Bild.
-3. Lesen Sie die [Bedeutung](page:cards) nach.
-4. Notieren Sie einen Satz, dazu Träume oder Auffälliges vom Tag.
-5. Legen Sie die Karte beiseite, damit sie nicht noch einmal gezogen wird.
+1. Mische abends und stelle die Frage der Nacht.
+2. Ziehe eine Karte und betrachte zuerst das Bild.
+3. Lies die [Bedeutung](page:cards) nach.
+4. Notiere einen Satz, dazu Träume oder Auffälliges vom Tag.
+5. Lege die Karte beiseite, damit sie nicht noch einmal gezogen wird.
 
-In der letzten Nacht breiten Sie alle zwölf Karten aus. Welche Farbe überwiegt? Kelche betonen Gefühle, Münzen Arbeit und Geld, Stäbe Tatkraft, Schwerter Entscheidungen. Liegt irgendwo eine Karte der Großen Arkana, bekommt dieser Monat mehr Gewicht.
+In der letzten Nacht breitest du alle zwölf Karten aus. Welche Farbe überwiegt? Kelche betonen Gefühle, Münzen Arbeit und Geld, Stäbe Tatkraft, Schwerter Entscheidungen. Liegt irgendwo eine Karte der Großen Arkana, bekommt dieser Monat mehr Gewicht.
 
 ## Die Karte für 2027
 
-Die Quersumme von 2027 ist 11, im Deck von 1909 also [](card:11). Dahinter steht mit 1 + 1 = 2 [](card:2). Verantwortung und innere Stimme gehören in diesem Jahr zusammen. Ihre persönliche Jahreskarte zeigt der [Rechner für Geburts- und Jahreskarte](post:birth-card).
+Die Quersumme von 2027 ist 11, im Deck von 1909 also [](card:11). Dahinter steht mit 1 + 1 = 2 [](card:2). Verantwortung und innere Stimme gehören in diesem Jahr zusammen. Deine persönliche Jahreskarte zeigt der [Rechner für Geburts- und Jahreskarte](post:birth-card).
 
 ## Was, wenn eine schwere Karte kommt?
 
-[](card:16) für den März ist kein Unglücksdatum. Lesen Sie sie als Frage: „Was müsste ich im März vielleicht neu aufbauen?“ Ziehen Sie nicht nach, nur weil Ihnen die Karte nicht gefällt.
+[](card:16) für den März ist kein Unglücksdatum. Lies sie als Frage: „Was müsste ich im März vielleicht neu aufbauen?“ Ziehe nicht nach, nur weil dir die Karte nicht gefällt.
 
 ## Nach den Rauhnächten
 
-Fotografieren Sie die Reihe. Holen Sie am Ersten jedes Monats die passende Karte hervor und ergänzen Sie einen Satz. So wird aus zwölf Abenden ein Begleiter für das ganze Jahr. Wenn Sie noch nie Karten gelegt haben, beginnen Sie mit [](post:read-yourself).
+Fotografiere die Reihe. Hole am Ersten jedes Monats die passende Karte hervor und ergänze einen Satz. So wird aus zwölf Abenden ein Begleiter für das ganze Jahr. Wenn du noch nie Karten gelegt hast, beginne mit [](post:read-yourself).

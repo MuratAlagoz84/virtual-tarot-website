@@ -15,7 +15,7 @@ Kart sayısı da kaynağa göre değişir. 65 kartlık deste en çok anılanıd�
 
 ## Tarot nedir?
 
-Tarot destesi 78 karttır ve yapısı bellidir: 22 Büyük Arkana ve dört seriye ayrılan 56 Küçük Arkana kartı. 15. yüzyılda İtalya'da oyun kartı olarak ortaya çıktı, fal için kullanımı 18. yüzyılın sonlarında yayıldı. Daha fazlası için [tarot nedir](post:what-is-tarot) yazısına bak.
+Tarot destesi 78 karttır ve yapısı bellidir: 22 Büyük Arkana ve dört seriye ayrılan 56 Küçük Arkana kartı. 15. yüzyılda İtalya'da oyun kartı olarak ortaya çıktı, fal için kullanımı 18. yüzyılın sonlarında yayıldı. Daha fazlası için [tarot nedir](post:what-is-tarot) yazısına bakın.
 
 ## Katina ve tarot karşılaştırması
 
@@ -31,29 +31,29 @@ Tarot destesi 78 karttır ve yapısı bellidir: 22 Büyük Arkana ve dört seriy
 
 ## Aşk için hangisi daha iyi?
 
-İkisi de olur, aradığın cevaba göre seç.
+İkisi de olur, aradığınız cevaba göre seçin.
 
-- **Hızlı ve doğrudan bir ilişki yorumu** istiyorsan Katina daha sade gelir. Kartlar zaten aşk dilinde konuşur.
-- **İlişkinin arkasındaki sebebi** merak ediyorsan tarot daha geniştir. Aynı açılımda iş stresini, aile konusunu ya da kendi alışkanlığını da görebilirsin.
+- **Hızlı ve doğrudan bir ilişki yorumu** istiyorsanız Katina daha sade gelir. Kartlar zaten aşk dilinde konuşur.
+- **İlişkinin arkasındaki sebebi** merak ediyorsanız tarot daha geniştir. Aynı açılımda iş stresini, aile konusunu ya da kendi alışkanlığınızı da görebilirsiniz.
 
 Örneğin üç kartlık bir aşk açılımında [Tılsımların Beşlisi](card:68) çıkarsa konu para sıkıntısının ilişkiye yansıması olabilir. Yalnızca aşk kartlarından oluşan bir deste bunu aynı açıklıkta göstermez.
 
 ## Katina açılımı tarot destesiyle yapılır mı?
 
-Yapılır. Yedi kartlık, ilişki odaklı düzenlere birçok yerde "Katina açılımı" denir ve tarot kartlarıyla da uygulanır. Denemek istersen şu sırayı kullanabilirsin. Bu, tarot için bizim hazırladığımız sade bir uyarlamadır:
+Yapılır. Yedi kartlık, ilişki odaklı düzenlere birçok yerde "Katina açılımı" denir ve tarot kartlarıyla da uygulanır. Denemek isterseniz şu sırayı kullanabilirsiniz. Bu, tarot için bizim hazırladığımız sade bir uyarlamadır:
 
-1. Sen
-2. Karşındaki kişi
+1. Siz
+2. Karşınızdaki kişi
 3. Sizi buluşturan
 4. Sizi ayıran
 5. Dışarıdan gelen etki
 6. Yakın gelecek
 7. Tavsiye
 
-Tersi pek işlemez. Tarot için yazılmış kart anlamlarını Katina destesine uygulama, çünkü iki destenin kartları birbirinin karşılığı değildir.
+Tersi pek işlemez. Tarot için yazılmış kart anlamlarını Katina destesine uygulamayın, çünkü iki destenin kartları birbirinin karşılığı değildir.
 
 ## Hangisiyle başlamalı?
 
-Yalnızca ilişki sorularıyla ilgileniyorsan Katina'yı bir akşamda öğrenebilirsin. Uzun süre kullanacağın, her konuda dönüp bakacağın bir araç istiyorsan tarotla başla. Ücretsiz kaynak çoktur ve öğrendiğin her deste için geçerlidir.
+Yalnızca ilişki sorularıyla ilgileniyorsanız Katina'yı bir akşamda öğrenebilirsiniz. Uzun süre kullanacağınız, her konuda dönüp bakacağınız bir araç istiyorsanız tarotla başlayın. Ücretsiz kaynak çoktur ve öğrendiğiniz her deste için geçerlidir.
 
-Tarotla aşk falı denemek için [tarot aşk açılımı](post:love-spread) yazısındaki dört düzene bak.
+Tarotla aşk falı denemek için [tarot aşk açılımı](post:love-spread) yazısındaki dört düzene bakın.

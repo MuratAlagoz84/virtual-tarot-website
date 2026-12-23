@@ -5,13 +5,13 @@ title: 'Tarotta Sorulacak Sorular: Aşk, Eski Sevgili, İş (60 Örnek)'
 h1: 'Tarotta sorulacak sorular: 60 örnek'
 description: 'Tarotta ne sorulur? Aşk, eski sevgili, iş, para ve karar için 60 hazır tarot sorusu ve iyi soru kurmanın basit formülü.'
 ---
-Aynı kart, iyi sorulmuş bir soruda yol gösterir, kötü sorulmuş bir soruda kafa karıştırır. Aşağıdaki soruları olduğu gibi kullanabilir ya da kendi durumuna göre değiştirebilirsin.
+Aynı kart, iyi sorulmuş bir soruda yol gösterir, kötü sorulmuş bir soruda kafa karıştırır. Aşağıdaki soruları olduğu gibi kullanabilir ya da kendi durumunuza göre değiştirebilirsiniz.
 
 ## İyi bir tarot sorusu nasıl kurulur?
 
-Basit bir kalıp yeter: **"Ne" ya da "nasıl" + sen + şu anki durum.**
+Basit bir kalıp yeter: **"Ne" ya da "nasıl" + siz + şu anki durum.**
 
-| Bunu sorma | Bunu sor |
+| Bunu sormayın | Bunu sorun |
 | --- | --- |
 | Beni seviyor mu? | Bu ilişkide bana nasıl davranılıyor? |
 | Ne zaman evleneceğim? | Kalıcı bir ilişkiye ne kadar hazırım? |
@@ -19,11 +19,11 @@ Basit bir kalıp yeter: **"Ne" ya da "nasıl" + sen + şu anki durum.**
 | Eski sevgilim dönecek mi? | Bu ayrılıktan hâlâ ne bekliyorum? |
 | Zengin olacak mıyım? | Parayla ilişkimde neyi değiştirmeliyim? |
 
-Sağdaki sorularda ortak bir şey var: Cevabı duyunca yapacak bir şeyin olur.
+Sağdaki sorularda ortak bir şey var: Cevabı duyunca yapacak bir şeyiniz olur.
 
 ## Aşk için tarot soruları
 
-### Bir ilişkin varsa
+### Bir ilişkiniz varsa
 
 1. İlişkimizin şu anki havası nasıl?
 2. Birbirimize söylemediğimiz ne var?
@@ -36,7 +36,7 @@ Sağdaki sorularda ortak bir şey var: Cevabı duyunca yapacak bir şeyin olur.
 9. Önümüzdeki üç ayda neye özen göstermeliyiz?
 10. Birlikte büyümek için ilk adım ne?
 
-### Hoşlandığın biri varsa
+### Hoşlandığınız biri varsa
 
 11. Bu kişide beni asıl çeken ne?
 12. Aramızdaki enerji şu an nasıl?
@@ -44,7 +44,7 @@ Sağdaki sorularda ortak bir şey var: Cevabı duyunca yapacak bir şeyin olur.
 14. Onu olduğu gibi mi, hayal ettiğim gibi mi görüyorum?
 15. Bu yakınlık bana ne öğretebilir?
 
-### Yalnızsan
+### Yalnızsanız
 
 16. Yeni bir aşka ne kadar açığım?
 17. Eski ilişkilerimden hangi alışkanlığı taşıyorum?
@@ -52,7 +52,7 @@ Sağdaki sorularda ortak bir şey var: Cevabı duyunca yapacak bir şeyin olur.
 19. Aşkı nerede aramıyorum?
 20. Bu dönem kendimle ilişkimde neye ihtiyacım var?
 
-Bu soruları konumlara yerleştirmek istersen [tarot aşk açılımı](post:love-spread) yazısındaki düzenler işini görür.
+Bu soruları konumlara yerleştirmek isterseniz [tarot aşk açılımı](post:love-spread) yazısındaki düzenler işini görür.
 
 ## Eski sevgili için tarot soruları
 
@@ -67,7 +67,7 @@ Bu soruları konumlara yerleştirmek istersen [tarot aşk açılımı](post:love
 29. Kapanış için kendim ne yapabilirim?
 30. Yeniden güvenmek için neye ihtiyacım var?
 
-> Bir uyarı: Tarot, başka birinin ne düşündüğünü sana kesin olarak söyleyemez. "O şu an beni düşünüyor mu?" yerine kendi tarafını sor. Cevap daha çok işine yarar.
+> Bir uyarı: Tarot, başka birinin ne düşündüğünü size kesin olarak söyleyemez. "O şu an beni düşünüyor mu?" yerine kendi tarafınızı sorun. Cevap daha çok işinize yarar.
 
 ## İş ve kariyer için tarot soruları
 
@@ -90,7 +90,7 @@ Bu soruları konumlara yerleştirmek istersen [tarot aşk açılımı](post:love
 44. Bu harcama hangi ihtiyacımı karşılıyor?
 45. Daha güvende hissetmek için ilk adımım ne?
 
-Yatırım, borç ve hukuk gibi konularda tarot düşünmene yardım eder ama uzman görüşünün yerini tutmaz.
+Yatırım, borç ve hukuk gibi konularda tarot düşünmenize yardım eder ama uzman görüşünün yerini tutmaz.
 
 ## Karar vermek için tarot soruları
 
@@ -115,12 +115,12 @@ Yatırım, borç ve hukuk gibi konularda tarot düşünmene yardım eder ama uzm
 
 ## Evet hayır sorusu sorulur mu?
 
-Sorulur, ama küçük işler için. "Bu akşam dışarı çıkayım mı?" uygundur. "Boşanayım mı?" uygun değildir. Kısa bir cevap istediğinde [evet hayır tarotunu](page:yesno) dene, sonra "Neden?" diye sorup ikinci bir kart daha çek. Asıl bilgi çoğu zaman o ikinci karttadır.
+Sorulur, ama küçük işler için. "Bu akşam dışarı çıkayım mı?" uygundur. "Boşanayım mı?" uygun değildir. Kısa bir cevap istediğinizde [evet hayır tarotunu](page:yesno) deneyin, sonra "Neden?" diye sorup ikinci bir kart daha çekin. Asıl bilgi çoğu zaman o ikinci karttadır.
 
 ## Sorulmaması gerekenler
 
 - **Sağlık teşhisi, hamilelik, ölüm.** Bunların cevabı kartlarda değil, doktordadır.
-- **Başkasının sırları.** Bir arkadaşının özel hayatını onun haberi olmadan sorma.
-- **Aynı soru, onuncu kez.** Kartlar değişir, durum değişmez. Bir şey değişince yeniden sor.
+- **Başkasının sırları.** Bir arkadaşınızın özel hayatını onun haberi olmadan sormayın.
+- **Aynı soru, onuncu kez.** Kartlar değişir, durum değişmez. Bir şey değişince yeniden sorun.
 
-Sorunu seçtiysen sıra bakmaya geldi: [Tarot nasıl bakılır?](post:read-yourself)
+Sorunuzu seçtiyseniz sıra bakmaya geldi: [Tarot nasıl bakılır?](post:read-yourself)

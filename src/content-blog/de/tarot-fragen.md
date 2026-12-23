@@ -1,17 +1,17 @@
 ---
 key: questions
 date: '2026-12-23'
-title: "50 Tarot-Fragen: Beispiele für Liebe, Beruf und sich selbst"
+title: "50 Tarot-Fragen: Beispiele für Liebe, Beruf und dich selbst"
 h1: "50 Fragen an die Tarotkarten"
-description: "50 Beispiele für gute Tarot-Fragen zu Liebe, Beziehung, Ex, Beruf, Geld und sich selbst. Mit einer einfachen Formel zum Formulieren."
+description: "50 Beispiele für gute Tarot-Fragen zu Liebe, Beziehung, Ex, Beruf, Geld und dir selbst. Mit einer einfachen Formel zum Formulieren."
 ---
-Dieselbe Karte kann helfen oder verwirren. Den Unterschied macht die Frage. Nehmen Sie diese hier wörtlich oder passen Sie sie an.
+Dieselbe Karte kann helfen oder verwirren. Den Unterschied macht die Frage. Nimm diese hier wörtlich oder passe sie an.
 
 ## Wie stellt man eine gute Tarot-Frage?
 
-Die Formel lautet: **„Was“ oder „Wie“ + Sie + die Lage jetzt.**
+Die Formel lautet: **„Was“ oder „Wie“ + du + die Lage jetzt.**
 
-| Statt | Fragen Sie |
+| Statt | Frage |
 | --- | --- |
 | Liebt sie mich? | Wie werde ich in dieser Beziehung behandelt? |
 | Wann heirate ich? | Wie bereit bin ich für etwas Dauerhaftes? |
@@ -31,7 +31,7 @@ Die Formel lautet: **„Was“ oder „Wie“ + Sie + die Lage jetzt.**
 7. Braucht es Geduld oder ein Gespräch?
 8. Was ist der nächste gemeinsame Schritt?
 
-### Wenn Ihnen jemand gefällt
+### Wenn dir jemand gefällt
 
 9. Was zieht mich wirklich an?
 10. Sehe ich den Menschen oder mein Wunschbild?
@@ -45,7 +45,7 @@ Die Formel lautet: **„Was“ oder „Wie“ + Sie + die Lage jetzt.**
 15. Welcher Mensch tut mir gut?
 16. Wo schaue ich nicht hin?
 
-Passende Muster finden Sie unter [](post:love-spread).
+Passende Muster findest du unter [](post:love-spread).
 
 ## Fragen zum Ex
 
@@ -58,7 +58,7 @@ Passende Muster finden Sie unter [](post:love-spread).
 23. Würde Kontakt helfen oder die Wunde öffnen?
 24. Was kann ich selbst für einen Abschluss tun?
 
-> Tarot kann nicht sicher sagen, was ein anderer Mensch denkt. Fragen Sie nach Ihrer Seite, das hilft mehr.
+> Tarot kann nicht sicher sagen, was ein anderer Mensch denkt. Frage nach deiner Seite, das hilft mehr.
 
 ## Fragen zu Beruf und Geld
 
@@ -73,7 +73,7 @@ Passende Muster finden Sie unter [](post:love-spread).
 33. Wofür gebe ich unnötig Geld aus?
 34. Was wäre mein erster Schritt zu mehr Sicherheit?
 
-## Fragen über sich selbst
+## Fragen über dich selbst
 
 35. Was verdient heute meine Aufmerksamkeit?
 36. Welche Geschichte erzähle ich mir?
@@ -97,4 +97,4 @@ Passende Muster finden Sie unter [](post:love-spread).
 
 ## Und Ja-Nein-Fragen?
 
-Für Kleinigkeiten gern. Ziehen Sie eine Karte im [Ja-oder-Nein-Tarot](page:yesno), fragen Sie danach „Warum?“ und ziehen Sie eine zweite. In ihr steckt meist die eigentliche Auskunft. Bei Gesundheit, Schwangerschaft und Rechtsfragen gehen Sie bitte zu Fachleuten.
+Für Kleinigkeiten gern. Ziehe eine Karte im [Ja-oder-Nein-Tarot](page:yesno), frage danach „Warum?“ und ziehe eine zweite. In ihr steckt meist die eigentliche Auskunft. Bei Gesundheit, Schwangerschaft und Rechtsfragen geh bitte zu Fachleuten.

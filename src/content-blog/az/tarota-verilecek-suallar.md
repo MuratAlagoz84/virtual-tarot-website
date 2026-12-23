@@ -1,17 +1,17 @@
 ---
 key: questions
 date: '2026-12-23'
-title: "Tarota veriləcək 40 sual: sevgi, iş, pul və özün"
+title: "Tarota veriləcək 40 sual: sevgi, iş, pul və özünüz"
 h1: "Tarota veriləcək 40 sual"
-description: "Tarotda nə soruşmaq olar? Sevgi, keçmiş münasibət, iş, pul və özün haqqında 40 hazır sual, üstəlik düzgün sual vermək üçün sadə qayda."
+description: "Tarotda nə soruşmaq olar? Sevgi, keçmiş münasibət, iş, pul və özünüz haqqında 40 hazır sual, üstəlik düzgün sual vermək üçün sadə qayda."
 ---
-Eyni kart yol da göstərə bilər, çaşdıra da bilər. Fərqi sual yaradır. Bu sualları olduğu kimi götür və ya özünə uyğunlaşdır.
+Eyni kart yol da göstərə bilər, çaşdıra da bilər. Fərqi sual yaradır. Bu sualları olduğu kimi götürün və ya özünüzə uyğunlaşdırın.
 
 ## Düzgün sual necə verilir?
 
-Qayda sadədir: **"nə" və ya "necə" + sən + indiki vəziyyət.**
+Qayda sadədir: **"nə" və ya "necə" + siz + indiki vəziyyət.**
 
-| Bunun yerinə | Belə soruş |
+| Bunun yerinə | Belə soruşun |
 | --- | --- |
 | Məni sevirmi? | Bu münasibətdə mənə necə davranılır? |
 | Nə vaxt evlənəcəyəm? | Ciddi münasibətə nə qədər hazıram? |
@@ -42,7 +42,7 @@ Bunları açılışa çevirmək üçün: [](post:love-spread).
 15. Buraxsam, nə qazanaram?
 16. Bu səhifəni bağlamaq üçün özüm nə edə bilərəm?
 
-> Tarot başqasının nə düşündüyünü dəqiq deyə bilməz. Öz tərəfini soruş, cavab daha faydalı olar.
+> Tarot başqasının nə düşündüyünü dəqiq deyə bilməz. Öz tərəfinizi soruşun, cavab daha faydalı olar.
 
 ## İş və pul
 
@@ -79,4 +79,4 @@ Bunları açılışa çevirmək üçün: [](post:love-spread).
 
 ## Bəli-xeyr sualı vermək olar?
 
-Kiçik məsələlər üçün olar. [Bəli-xeyr falında](page:yesno) bir kart çək, sonra "niyə?" soruş və birini də çək. Əsas məlumat adətən ikincidə olur. Səhhət, hamiləlik və hüquq məsələlərində mütəxəssisə müraciət et.
+Kiçik məsələlər üçün olar. [Bəli-xeyr falında](page:yesno) bir kart çəkin, sonra "niyə?" soruşun və birini də çəkin. Əsas məlumat adətən ikincidə olur. Səhhət, hamiləlik və hüquq məsələlərində mütəxəssisə müraciət edin.

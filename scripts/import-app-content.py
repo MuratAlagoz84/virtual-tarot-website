@@ -6,6 +6,7 @@ Kullanım: python3 scripts/import-app-content.py [tarot repo yolu]
 Uygulamadaki eski uzun yorumlar biddytarot.com metniyle aynıydı; kart metinleri
 Aralık 2026'da 15 dilde özgün olarak yeniden yazıldı. Uygulamanın daha eski bir
 sürümünden aktarmayın. Metin hatası bulursanız burada değil uygulamada düzeltin.
+Tek istisna tr-duzeltmeler.json: uygulamada "sen" diyen "Kartın dersi" satırlarının "siz" hâli.
 Kart adı değişirse adres de değişir: betik bunu yazar, vercel.json'a yönlendirme ekleyin.
 """
 import glob, json, os, re, sys, unicodedata
@@ -33,6 +34,8 @@ AKA = {
     'hi': {16: 'टॉवर'},
     'ja': {6: '恋人'},
 }
+# Türkçede uygulama metni → sitedeki hâli (sayfanın geri kalanı "siz" diyor)
+TR_FIX = json.load(open(os.path.dirname(os.path.abspath(__file__)) + '/tr-duzeltmeler.json', encoding='utf8'))
 NONLATIN = {'ar', 'he', 'hi', 'ja', 'ko', 'ru', 'zh'}
 
 def slugify(s):
@@ -64,6 +67,10 @@ for lang, d in sorted(data.items()):
         for k, src in SINGLE.items(): c[k] = clean(d[src][i])
         c['up'], c['rev'] = {'day': clean(day[i])}, {'day': clean(day[i + 78])}
         for k, src in FIELDS.items(): c['up'][k], c['rev'][k] = clean(d[src][i]), clean(d[src][i + 78])
+        if lang == 'tr':
+            for s in (c['up'], c['rev']):
+                if s['lesson'] not in TR_FIX: print('tr-duzeltmeler.json içinde yok, hitabı kontrol edin:', i, s['lesson'])
+                for k in ('lesson', 'keywords'): s[k] = TR_FIX.get(s[k], s[k])
         c['meaning'] = paras(d['tarotCardGeneralMeanings'][i])
         c.update(reading(d['tarotCardGeneralInterpretation'][i]))
         c['up']['text'], c['rev']['text'] = clean(d['tarotCardDefinitionsStraight'][i]), clean(d['tarotCardDefinitionsReversed'][i])

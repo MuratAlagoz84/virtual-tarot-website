@@ -5,7 +5,7 @@ title: "Tarot sevgi açılışı: 4 üsul və nümunə yozum"
 h1: "Tarot sevgi falı: 4 açılış"
 description: "Tarotda sevgi falına necə baxılır? Üç kart, münasibət, keçmiş sevgili və tənhalar üçün açılışlar, sevgi kartları və nümunə yozum."
 ---
-Sevgi falı ən çox istənilən və ən asan səhv başa düşülən faldır, çünki ümid etdiyimizi eşidirik. Bu dörd açılış səni "sevir, sevmir" sualından çıxarıb konkret bir nəticəyə aparır.
+Sevgi falı ən çox istənilən və ən asan səhv başa düşülən faldır, çünki ümid etdiyimizi eşidirik. Bu dörd açılış sizi "sevir, sevmir" sualından çıxarıb konkret bir nəticəyə aparır.
 
 ## 1. Üç kartlıq sevgi açılışı
 
@@ -23,7 +23,7 @@ Sevgi falı ən çox istənilən və ən asan səhv başa düşülən faldır, �
 4. Deyilməyən
 5. Kömək edəcək addım
 
-Dördüncü kartda bir az gözlə. Ağlına ilk gələn mövzu, çox güman, qaçdığınız mövzudur.
+Dördüncü kartda bir az gözləyin. Ağlınıza ilk gələn mövzu, çox güman, qaçdığınız mövzudur.
 
 ## 3. Keçmiş sevgili üçün
 
@@ -55,18 +55,18 @@ Dördüncü kartda bir az gözlə. Ağlına ilk gələn mövzu, çox güman, qa�
 
 Çətin kartlar ayrılıq xəbəri deyil. [](card:52) sözə ehtiyacı olan yaradır. [](card:40) itirilənə baxıb qalanı görməməkdir. [](card:43) uzaqlaşmadan danışır.
 
-Partnyorundan qorxursansa və ya o sənə zərər verirsə, cavabı kartlarda axtarma. Güvəndiyin adamla və ya yardım xidməti ilə danış.
+Partnyorunuzdan qorxursunuzsa və ya o sizə zərər verirsə, cavabı kartlarda axtarmayın. Güvəndiyiniz adamla və ya yardım xidməti ilə danışın.
 
 ## Nümunə
 
 "Niyə uzaqlaşdıq?" Mən: [](card:31). O: [](card:46). Biz: [](card:53).
 
-Sən çox yüklənmisən. O, yüngüllük və hissləri üçün yer axtarır. Aranızda istirahət kartı var. Görünür, sevgi yox, güc çatmır. Telefonsuz bir axşam uzun söhbətdən daha çox kömək edə bilər.
+Siz çox yüklənmisiniz. O, yüngüllük və hissləri üçün yer axtarır. Aranızda istirahət kartı var. Görünür, sevgi yox, güc çatmır. Telefonsuz bir axşam uzun söhbətdən daha çox kömək edə bilər.
 
 ## Üç qayda
 
-1. Eyni axşam təkrar açma.
-2. Onun yerinə danışma: kartı sənin gördüyünü göstərir.
-3. Bir kiçik addımla bitir.
+1. Eyni axşam təkrar açmayın.
+2. Onun yerinə danışmayın: kartı sizin gördüyünüzü göstərir.
+3. Bir kiçik addımla bitirin.
 
-Sualın yoxdursa, bura bax: [](post:questions).
+Sualınız yoxdursa, bura baxın: [](post:questions).
