@@ -12,15 +12,15 @@ Chaque signe du zodiaque a son double parmi les arcanes majeurs. La correspondan
 | Signe | Dates | Carte | Élément et famille |
 | --- | --- | --- | --- |
 | Bélier | 21/03 – 19/04 | [](card:4) | Feu · Bâtons |
-| Taureau | 20/04 – 20/05 | [](card:5) | Terre · Pentacles (Deniers) |
+| Taureau | 20/04 – 20/05 | [](card:5) | Terre · Deniers |
 | Gémeaux | 21/05 – 20/06 | [](card:6) | Air · Épées |
 | Cancer | 21/06 – 22/07 | [](card:7) | Eau · Coupes |
 | Lion | 23/07 – 22/08 | [](card:8) | Feu · Bâtons |
-| Vierge | 23/08 – 22/09 | [](card:9) | Terre · Pentacles (Deniers) |
+| Vierge | 23/08 – 22/09 | [](card:9) | Terre · Deniers |
 | Balance | 23/09 – 22/10 | [](card:11) | Air · Épées |
 | Scorpion | 23/10 – 21/11 | [](card:13) | Eau · Coupes |
 | Sagittaire | 22/11 – 21/12 | [](card:14) | Feu · Bâtons |
-| Capricorne | 22/12 – 19/01 | [](card:15) | Terre · Pentacles (Deniers) |
+| Capricorne | 22/12 – 19/01 | [](card:15) | Terre · Deniers |
 | Verseau | 20/01 – 18/02 | [](card:17) | Air · Épées |
 | Poissons | 19/02 – 20/03 | [](card:18) | Eau · Coupes |
 

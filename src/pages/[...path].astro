@@ -106,9 +106,12 @@ const both = c && ([
         <article class="main">
           <h1>{fill(s.card.h1, vars!)}</h1>
           <p class="lead"><a href={`${path(lang, 'cards')}#${group}`}>{s.groups[group!][0]}</a>{c.en && <> · <span lang="en" dir="ltr">{c.en}</span></>}{c.aka && <> · {s.ui.aka}: {c.aka}</>}</p>
+          {c.meaning && <p>{c.meaning}</p>}
 
           <h2>{fill(s.card.up, vars!)}</h2>
           <p class="kw">{c.up.keywords}</p>
+          {c.up.text && <p>{c.up.text}</p>}
+          {c.reading && <p>{c.reading}</p>}
           <p><strong>{s.ui.lesson}:</strong> {c.up.lesson}</p>
           {more && <><h3>{s.ui.love}</h3><p>{more[0]}</p><h3>{s.ui.career}</h3><p>{more[1]}</p></>}
           <h3>{s.nav.daily}</h3><p>{c.up.day}</p>
@@ -116,6 +119,7 @@ const both = c && ([
 
           <h2>{fill(s.card.rev, vars!)}</h2>
           <p class="kw">{c.rev.keywords}</p>
+          {c.rev.text && <p>{c.rev.text}</p>}
           <p><strong>{s.ui.lesson}:</strong> {c.rev.lesson}</p>
           <h3>{s.nav.daily}</h3><p>{c.rev.day}</p>
           <p class="quote">{c.rev.affirmation}</p>

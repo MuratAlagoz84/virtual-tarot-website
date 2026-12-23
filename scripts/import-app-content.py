@@ -3,9 +3,10 @@
 
 Kullanım: python3 scripts/import-app-content.py [tarot repo yolu]
 
-ÖNEMLİ: tarotCardGeneralInterpretation, tarotCardGeneralMeanings ve
-tarotCardDefinitions* alanları BİLEREK alınmaz. İlki biddytarot.com metniyle
-birebir aynı çıktı, diğerlerinin kaynağı belirsiz. Siteye koymayın.
+ÖNEMLİ: Uygulamadaki eski uzun yorumlar biddytarot.com metniyle aynıydı. Kart
+metinleri Aralık 2026'da dil dil özgün olarak yeniden yazıldı. Yalnız REWRITTEN
+listesindeki dillerin genel anlam, düz, ters ve yorum alanları siteye alınır.
+Bir dili listeye eklemeden önce uygulamadaki metninin yenilendiğini doğrulayın.
 """
 import glob, json, os, re, sys, unicodedata
 sys.path.insert(0, os.path.dirname(__file__))
@@ -13,6 +14,7 @@ from dart_lists import parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~/StudioProjects/tarot')
+REWRITTEN = {'tr', 'en', 'de', 'es', 'fr', 'it', 'pt', 'ru', 'az', 'ar', 'he'}
 SUITS = ['wands', 'cups', 'swords', 'pentacles']
 FIELDS = dict(keywords='tarotKeywords', yesno='tarotYesOrNo', affirmation='tarotAffirmations',
               lesson='spiritualLesson', symbolism='tarotSymbolism', colors='tarotColors',
@@ -51,12 +53,13 @@ NAMES = {
 # Aynı kartın sık aranan diğer adı
 AKA = {
     'tr': {2: 'Başrahibe', 5: 'Başrahip', 7: 'Araba', 9: 'Münzevi', 10: 'Şans Çarkı', 14: 'Ölçülülük', 16: 'Kule', 20: 'Yargı'},
-    'de': {3: 'Die Herrscherin', 4: 'Der Herrscher', 5: 'Der Hohepriester', 8: 'Die Kraft', 9: 'Der Eremit', 20: 'Das Gericht'},
-    'fr': {0: 'Le Mat', 1: 'Le Bateleur', 2: 'La Papesse', 5: 'Le Pape', 13: "L'Arcane sans nom", 16: 'La Maison Dieu'},
-    'es': {2: 'La Suma Sacerdotisa', 5: 'El Sumo Sacerdote', 6: 'Los Enamorados'},
+    'de': {3: 'Die Herrscherin', 4: 'Der Herrscher', 5: 'Der Hohepriester', 8: 'Die Kraft', 9: 'Der Eremit', 20: 'Das Urteil'},
+    'fr': {0: 'Le Mat', 1: 'Le Bateleur', 2: 'La Papesse', 5: 'Le Pape', 9: "L'Hermite", 13: "L'Arcane sans nom", 16: 'La Maison Dieu'},
+    'es': {2: 'La Suma Sacerdotisa', 5: 'El Sumo Sacerdote', 6: 'Los Amantes'},
     'it': {1: 'Il Bagatto', 2: 'La Papessa', 6: "L'Amante"},
-    'pt': {5: 'O Papa', 6: 'Os Enamorados'},
-    'ru': {0: 'Шут', 5: 'Верховный жрец', 20: 'Страшный суд'},
+    'pt': {5: 'O Papa', 6: 'Os Amantes', 32: 'Pajem de Paus', 46: 'Pajem de Copas', 60: 'Pajem de Espadas', 74: 'Pajem de Ouros'},
+    'ru': {0: 'Дурак', 2: 'Высшая Жрица', 5: 'Верховный жрец', 11: 'Справедливость', 20: 'Страшный суд'},
+    'az': {9: 'Ermiş', 10: 'Taleh Təkəri'},
 }
 # Metin içi düzeltmeler (regex)
 TEXT = {
@@ -121,8 +124,10 @@ en_slugs = [slugify(n) for n in en_names]
 for lang, d in sorted(data.items()):
     d.setdefault('spiritualLesson', d.get('spiritualLessons'))
     day = next(v for k, v in d.items() if 'OfTheDay' in k and len(v) == 156)
+    new = lang in REWRITTEN
     names = []
     for i, n in enumerate(d['tarotCardsNames'][:78]):
+        if new: names.append(n); continue
         n = NAMES.get(lang, {}).get(i, n)
         if lang == 'es': n = n.replace('Pentáculos', 'Oros')
         if lang == 'pt': n = n.replace('Pentáculos', 'Ouros')
@@ -131,6 +136,7 @@ for lang, d in sorted(data.items()):
         names.append(n)
 
     def fix(s):
+        if new: return re.sub(r'\s+', ' ', s).strip()  # özgün metin, düzeltme gerekmez
         for a, b in TEXT.get(lang, []): s = re.sub(a, b, s)
         if lang == 'ar':  # adlar İngilizce kalmış
             for j, n in enumerate(en_names): s = s.replace(n, names[j]) if j > 21 else s
@@ -138,7 +144,7 @@ for lang, d in sorted(data.items()):
 
     def fix_day(i):
         s = fix(day[i])
-        return re.sub(SUBJECT[lang], names[i % 78], s) if lang in SUBJECT and i % 78 > 21 else s
+        return re.sub(SUBJECT[lang], names[i % 78], s) if not new and lang in SUBJECT and i % 78 > 21 else s
 
     cards = []
     for i in range(78):
@@ -152,6 +158,9 @@ for lang, d in sorted(data.items()):
         for k, src in FIELDS.items():
             if k in SKIP.get(lang, ()): continue
             c['up'][k], c['rev'][k] = fix(d[src][i]), fix(d[src][i + 78])
+        if new:
+            c['meaning'], c['reading'] = fix(d['tarotCardGeneralMeanings'][i]), fix(d['tarotCardGeneralInterpretation'][i])
+            c['up']['text'], c['rev']['text'] = fix(d['tarotCardDefinitionsStraight'][i]), fix(d['tarotCardDefinitionsReversed'][i])
         cards.append(c)
     assert len({c['slug'] for c in cards}) == 78, (lang, 'slug tekrarı')
     json.dump(cards, open(f'{ROOT}/src/data/cards/{lang}.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)

@@ -17,8 +17,9 @@ export const HREFLANG: Record<string, string> = { zh: 'zh-Hans' };
 const LOCALE: Record<Lang, string> = { en: 'en_US', tr: 'tr_TR', es: 'es_ES', fr: 'fr_FR', de: 'de_DE', it: 'it_IT', pt: 'pt_BR', ru: 'ru_RU', ja: 'ja_JP', zh: 'zh_CN', ko: 'ko_KR', ar: 'ar_AR', he: 'he_IL', hi: 'hi_IN', az: 'az_AZ' };
 export const ogLocale = (l: Lang) => LOCALE[l];
 
-type Side = { day: string; keywords: string; yesno: string; affirmation: string; lesson: string; symbolism: string; colors: string; mythology: string; history?: string; meditation: string; chakra: string };
-export type Card = { id: number; name: string; en?: string; aka?: string; slug: string; element: string; astrology: string; number: string; imagery: string; numerology: string; up: Side; rev: Side };
+/** `text`, `meaning` ve `reading` yalnız metni yeniden yazılmış dillerde vardır. */
+type Side = { text?: string; day: string; keywords: string; yesno: string; affirmation: string; lesson: string; symbolism: string; colors: string; mythology: string; history?: string; meditation: string; chakra: string };
+export type Card = { id: number; name: string; en?: string; aka?: string; slug: string; element: string; astrology: string; number: string; imagery: string; numerology: string; meaning?: string; reading?: string; up: Side; rev: Side };
 
 const uiFiles = import.meta.glob('../i18n/site/*.json', { eager: true, import: 'default' }) as Record<string, any>;
 const cardFiles = import.meta.glob('../data/cards/*.json', { eager: true, import: 'default' }) as Record<string, Card[]>;

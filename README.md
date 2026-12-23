@@ -18,6 +18,8 @@ Astro ile üretilen statik site, Vercel'de yayınlanır. Amacı arama trafiğini
 - Yılda bir: `yeni-yil-tarot-acilimi.md` ve `new-year-tarot-spread.md` içindeki yılı ve yıl kartını güncelleyin, adresi değiştirmeyin.
 - İçerik değişince `site.ts` içindeki `CONTENT_DATE` tarihini güncelleyin.
 
-**Koymayın:** uygulamadaki `tarotCardGeneralInterpretation` metni (biddytarot.com ile birebir aynı) ve 1971 U.S. Games baskısı kart görselleri.
+**Koymayın:** uygulamadaki eski (Aralık 2026 öncesi) uzun kart yorumları (biddytarot.com ile birebir aynıydı) ve 1971 U.S. Games baskısı kart görselleri. Uygulamada metni yeniden yazılan diller `import-app-content.py` içindeki `REWRITTEN` listesindedir; hi, ja, ko, zh henüz listede değil.
+
+**Kart adı değişirse** adres de değişir: eski adres için `vercel.json` içine yönlendirme ekleyin.
 
 **Değiştirmeyin:** `/support`, `/privacy-policy`, `/terms-of-use` adresleri. Mağazalar ve uygulama bunları kullanıyor.
