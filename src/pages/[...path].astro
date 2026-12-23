@@ -7,7 +7,7 @@ import PostList from '../components/PostList.astro';
 import Draw from '../components/Draw.astro';
 import StoreButtons from '../components/StoreButtons.astro';
 import { byKeys, postsForCard } from '../lib/blog';
-import { APP_STORE_ID, BLOG, CONTENT_DATE, DELETION_URL, EMAIL, GROUPS, LANGS, POPULAR, SITE, abs, alternates, appStore, cards, extra, fill, groupOf, img, og, path, shot, t, type Lang, type PageType } from '../lib/site';
+import { APP_STORE_ID, BLOG, CONTENT_DATE, DELETION_URL, EMAIL, GROUPS, LANGS, POPULAR, SITE, abs, alternates, appStore, cards, fill, groupOf, img, og, path, shot, t, type Lang, type PageType } from '../lib/site';
 
 export function getStaticPaths() {
   const out: any[] = [];
@@ -23,7 +23,6 @@ const s = t(lang);
 const all = cards(lang);
 const url = abs(path(lang, type, id));
 const c = id === undefined ? undefined : all[id];
-const more = c && extra(lang, c.id);
 const page = c ? 'card' : type;
 const vars = c && { n: c.name, u: c.up.keywords.replace(/[.。]$/, ''), r: c.rev.keywords.replace(/[.。]$/, '') };
 const full = c && { ...vars!, n: c.en && lang === 'hi' ? `${c.name} (${c.en})` : c.name };
@@ -106,23 +105,26 @@ const both = c && ([
         <article class="main">
           <h1>{fill(s.card.h1, vars!)}</h1>
           <p class="lead"><a href={`${path(lang, 'cards')}#${group}`}>{s.groups[group!][0]}</a>{c.en && <> · <span lang="en" dir="ltr">{c.en}</span></>}{c.aka && <> · {s.ui.aka}: {c.aka}</>}</p>
-          {c.meaning && <p>{c.meaning}</p>}
+          {c.meaning.map((x) => <p>{x}</p>)}
 
           <h2>{fill(s.card.up, vars!)}</h2>
           <p class="kw">{c.up.keywords}</p>
-          {c.up.text && <p>{c.up.text}</p>}
-          {c.reading && <p>{c.reading}</p>}
+          <p>{c.up.text}</p>
+          <p>{c.reading}</p>
           <p><strong>{s.ui.lesson}:</strong> {c.up.lesson}</p>
-          {more && <><h3>{s.ui.love}</h3><p>{more[0]}</p><h3>{s.ui.career}</h3><p>{more[1]}</p></>}
           <h3>{s.nav.daily}</h3><p>{c.up.day}</p>
           <p class="quote">{c.up.affirmation}</p>
 
           <h2>{fill(s.card.rev, vars!)}</h2>
           <p class="kw">{c.rev.keywords}</p>
-          {c.rev.text && <p>{c.rev.text}</p>}
+          <p>{c.rev.text}</p>
           <p><strong>{s.ui.lesson}:</strong> {c.rev.lesson}</p>
           <h3>{s.nav.daily}</h3><p>{c.rev.day}</p>
           <p class="quote">{c.rev.affirmation}</p>
+
+          <h2>{fill(s.card.love, vars!)}</h2><p>{c.love}</p>
+          <h2>{fill(s.card.work, vars!)}</h2><p>{c.work}</p>
+          <h2>{fill(s.card.growth, vars!)}</h2>{c.growth.map((x) => <p>{x}</p>)}
 
           <h2>{fill(s.card.yn, vars!)}</h2>
           <p>{fill(s.card.ynText, { u: c.up.yesno, r: c.rev.yesno })} <a href={path(lang, 'yesno')}>{s.yesno.h1}</a></p>

@@ -25,6 +25,7 @@ for (const [p, h] of pages) {
   const ids = new Set([...h.matchAll(/ id="([^"]*)"/g)].map((m) => m[1]));
   for (const m of h.matchAll(/(?:href|src)="(\/[^"]*|#[^"]*)"/g)) {
     const [u, hash] = m[1].split('#');
+    if (u.startsWith('/_vercel/')) continue; // Vercel yayında kendisi ekler
     if (!u) { if (!ids.has(hash)) errors.push(`${p} çapa yok #${hash}`); continue; }
     if (!pages.has(u) && !existsSync('dist' + u) && !redirects.has(u)) errors.push(`${p} kırık link ${u}`);
     else if (u.endsWith('/') === false && pages.has(u + '/')) errors.push(`${p} sonunda / eksik ${u}`);

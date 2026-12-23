@@ -85,8 +85,17 @@ const ld = [
       <p>© {new Date().getFullYear()} Virtual Tarot</p>
     </div>
   </footer>
-  <div class="bar"><a href={playStore(lang, `${page}_bar`)} data-ios={appStore()}>{s.ui.getApp}</a></div>
+  <div class="bar"><a href={playStore(lang, `${page}_bar`)} data-ios={appStore(lang)} data-store={`${page}_bar`}>{s.ui.getApp}</a></div>
+  <script is:inline>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  {import.meta.env.PROD && <script is:inline defer src="/_vercel/insights/script.js"></script>}
   <script>
+    // Mağaza tıklamalarını /go/ios ve /go/android sayfa görüntülemesi olarak say (özel olaylar Vercel'de ücretli)
+    document.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-store]');
+      if (!a) return;
+      const path = a.hostname === 'apps.apple.com' ? '/go/ios' : '/go/android';
+      (window as any).va('pageview', { path, route: `${path}/${document.documentElement.lang.slice(0, 2)}/${a.dataset.store}` });
+    });
     // iPhone/iPad ziyaretçisini App Store'a, diğerlerini Google Play'e götür
     const bar = document.querySelector<HTMLAnchorElement>('.bar a');
     if (bar && /iPhone|iPad|iPod/.test(navigator.userAgent)) bar.href = bar.dataset.ios!;

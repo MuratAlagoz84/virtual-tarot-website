@@ -5,6 +5,6 @@ const { lang, page } = Astro.props;
 const { ui } = t(lang);
 ---
 <div class="stores">
-  <a class="ios" href={appStore()} rel="noopener"><img src="/images/app-store-badge.svg" alt={ui.appAlt} width="160" height="53" /></a>
-  <a class="android" href={playStore(lang, page)} rel="noopener"><img src="/images/google-play-badge.svg" alt={ui.playAlt} width="180" height="53" /></a>
+  <a class="ios" href={appStore(lang)} data-store={page} rel="noopener"><img src="/images/app-store-badge.svg" alt={ui.appAlt} width="160" height="53" /></a>
+  <a class="android" href={playStore(lang, page)} data-store={page} rel="noopener"><img src="/images/google-play-badge.svg" alt={ui.playAlt} width="180" height="53" /></a>
 </div>
