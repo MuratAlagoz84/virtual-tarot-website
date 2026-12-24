@@ -18,7 +18,7 @@ const { title, description, alts = [], image = og(), page = 'page', current, jso
 const lang = Astro.props.lang as Lang;
 const s = t(lang);
 const canonical = abs(Astro.url.pathname.replace(/\/?$/, '/'));
-const menu = (['cards', 'daily', 'yesno', 'spreads'] as const).map((k) => ({ k, href: path(lang, k), label: s.nav[k] }));
+const menu = (['cards', 'daily', 'yesno', 'reading', 'spreads'] as const).map((k) => ({ k, href: path(lang, k), label: s.nav[k] }));
 const langLinks = LANGS.map((l) => ({ l, href: alts.find((a) => a.lang === l)?.path ?? path(l, 'home'), name: t(l).name }));
 const xdefault = alts.find((a) => a.lang === 'en');
 const ld = [

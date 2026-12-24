@@ -10,5 +10,7 @@
 "accuracy":{"order":8,"cards":[2,18,19]},
 "katina":{"order":9,"cards":[6,37,2]},
 "oracle":{"order":9,"cards":[2,17,0]},
-"court":{"order":10,"cards":[34,49,60]}
+"court":{"order":10,"cards":[34,49,60]},
+"feelings":{"order":7,"cards":[6,37,47]},
+"celtic-cross":{"order":8,"cards":[51,17,71]}
 }

@@ -5,6 +5,7 @@ import CardGrid from '../components/CardGrid.astro';
 import Cta from '../components/Cta.astro';
 import PostList from '../components/PostList.astro';
 import Draw from '../components/Draw.astro';
+import Reading from '../components/Reading.astro';
 import StoreButtons from '../components/StoreButtons.astro';
 import { byKeys, postsForCard } from '../lib/blog';
 import { APP_STORE_ID, BLOG, CONTENT_DATE, DELETION_URL, EMAIL, GROUPS, LANGS, POPULAR, SITE, abs, alternates, appStore, cards, fill, groupOf, img, og, path, shot, t, type Lang, type PageType } from '../lib/site';
@@ -13,7 +14,7 @@ export function getStaticPaths() {
   const out: any[] = [];
   const add = (lang: Lang, type: PageType, id?: number) => out.push({ params: { path: path(lang, type, id).replace(/^\/|\/$/g, '') || undefined }, props: { lang, type, id } });
   for (const lang of LANGS) {
-    for (const type of ['home', 'cards', 'daily', 'yesno', 'spreads', 'support'] as PageType[]) add(lang, type);
+    for (const type of ['home', 'cards', 'daily', 'yesno', 'reading', 'spreads', 'support'] as PageType[]) add(lang, type);
     for (const c of cards(lang)) add(lang, 'cards', c.id);
   }
   return out;
@@ -47,6 +48,7 @@ if (type === 'home') {
     { ...ctx, '@type': 'FAQPage', mainEntity: s.home.faq.map(([q, a]: string[]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   );
 }
+if (type === 'reading') jsonld.push({ ...ctx, '@type': 'FAQPage', mainEntity: s.reading.faq.map(([q, a]: string[]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
 if (c) jsonld.push({ ...ctx, '@type': 'Article', headline: title, description, image: og(c.id), inLanguage: lang, datePublished: CONTENT_DATE, dateModified: CONTENT_DATE, mainEntityOfPage: url, author: { '@id': `${SITE}/#org` }, publisher: { '@id': `${SITE}/#org` } });
 if (type === 'cards' && !c) jsonld.push({ ...ctx, '@type': 'ItemList', numberOfItems: 78, itemListElement: all.map((x) => ({ '@type': 'ListItem', position: x.id + 1, name: x.name, url: abs(path(lang, 'cards', x.id)) })) });
 
@@ -72,7 +74,7 @@ const both = c && ([
         <ul class="feats">{s.home.features.map(([h, p]: string[]) => <li><h3>{h}</h3><p>{p}</p></li>)}</ul>
       </section>
       <section class="b t"><div class="wrap"><ul class="links">
-        {(['daily', 'yesno', 'spreads'] as const).map((k) => <li><a href={path(lang, k)}><strong>{s[k].h1}</strong>{s[k].desc}</a></li>)}
+        {(['daily', 'yesno', 'reading', 'spreads'] as const).map((k) => <li><a href={path(lang, k)}><strong>{s[k].h1}</strong>{s[k].desc}</a></li>)}
       </ul></div></section>
       <section class="b wrap"><h2>{s.home.popularH}</h2><CardGrid lang={lang} ids={POPULAR} /><p><a href={path(lang, 'cards')}>{s.ui.allCards}</a></p></section>
       <section class="b t"><div class="wrap"><h2>{s.ui.shots}</h2>
@@ -172,6 +174,22 @@ const both = c && ([
     </main>
   )}
 
+  {type === 'reading' && (
+    <main class="wrap">
+      <h1 style="margin-top:.6em">{s.reading.h1}</h1><p class="lead">{s.reading.intro}</p>
+      <Reading lang={lang} />
+      <h2>{s.reading.howH}</h2><ol>{s.reading.how.map((x: string) => <li>{x}</li>)}</ol>
+      <h2>{s.reading.waysH}</h2><p>{s.reading.waysP}</p>
+      <div class="tbl"><table><tbody>{s.reading.ways.map(([name, ...p]: string[]) => <tr><th scope="row">{name}</th>{p.map((x) => <td>{x}</td>)}</tr>)}</tbody></table></div>
+      <h2 style="margin-top:1.6em">{s.reading.exH}</h2><p><em>{s.reading.ex[0]}</em></p>
+      <ol>{[40, 9, 22].map((i, n) => <li><strong>{s.reading.pos[n]}: <a href={path(lang, 'cards', i)}>{all[i].name}</a>.</strong> {s.reading.ex[n + 1]}</li>)}</ol>
+      <p>{s.reading.ex[4]}</p>
+      <Cta lang={lang} page="reading" title={s.cta[0]} text={s.cta[1]} n={5} />
+      <section class="faq"><h2>{s.home.faqH}</h2>{s.reading.faq.map(([q, a]: string[]) => <details><summary>{q}</summary><p>{a}</p></details>)}</section>
+      <h2 style="margin-top:1.6em">{s.blog.more}</h2><PostList lang={lang} items={byKeys(lang, ['celtic-cross', 'feelings', 'questions'])} />
+    </main>
+  )}
+
   {type === 'spreads' && (
     <main class="wrap">
       <h1 style="margin-top:.6em">{s.spreads.h1}</h1><p class="lead">{s.spreads.intro}</p>
@@ -179,8 +197,8 @@ const both = c && ([
         <section class="spread"><h2>{name}</h2><p class="n">{s.spreads.cardsWord}: {n}</p><p>{text}</p>{pos.length > 1 ? <ol>{pos.map((p) => <li>{p}</li>)}</ol> : <p>{pos[0]}</p>}</section>
       ))}
       <Cta lang={lang} page="spreads" title={s.cta[0]} text={s.cta[1]} n={5} />
-      <p><a href={path(lang, 'cards')}>{s.ui.allCards}</a></p>
-      {s.blog && <><h2>{s.blog.more}</h2><PostList lang={lang} items={byKeys(lang, ['love-spread', 'new-year', 'questions'])} /></>}
+      <p><a href={path(lang, 'reading')}>{s.reading.h1}</a> · <a href={path(lang, 'cards')}>{s.ui.allCards}</a></p>
+      {s.blog && <><h2>{s.blog.more}</h2><PostList lang={lang} items={byKeys(lang, ['celtic-cross', 'love-spread', 'questions'])} /></>}
     </main>
   )}
 

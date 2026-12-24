@@ -8,6 +8,8 @@ export const PLAY_ID = 'com.muratalagoz.tarot12';
 const APPLE_PT = '120624347';
 // İçerik gerçekten değiştiğinde güncelleyin (sitemap lastmod).
 export const CONTENT_DATE = '2026-12-23';
+/** Üç kart sayfasının tarihi (sonradan eklendi). */
+export const READING_DATE = '2026-12-24';
 
 export const LANGS = ['en', 'tr', 'es', 'fr', 'de', 'it', 'pt', 'ru', 'ja', 'zh', 'ko', 'ar', 'he', 'hi', 'az'] as const;
 export type Lang = (typeof LANGS)[number];
@@ -24,16 +26,16 @@ const cardFiles = import.meta.glob('../data/cards/*.json', { eager: true, import
 export const t = (l: Lang) => uiFiles[`../i18n/site/${l}.json`];
 export const cards = (l: Lang) => cardFiles[`../data/cards/${l}.json`];
 
-export type PageType = 'home' | 'cards' | 'daily' | 'yesno' | 'spreads' | 'support';
-const EN = { cards: 'tarot-card-meanings', daily: 'daily-tarot-card', yesno: 'yes-or-no-tarot', spreads: 'tarot-spreads', support: 'support' };
+export type PageType = 'home' | 'cards' | 'daily' | 'yesno' | 'reading' | 'spreads' | 'support';
+const EN = { cards: 'tarot-card-meanings', daily: 'daily-tarot-card', yesno: 'yes-or-no-tarot', reading: 'three-card-tarot-reading', spreads: 'tarot-spreads', support: 'support' };
 const SEG: Partial<Record<Lang, typeof EN>> = {
-  tr: { cards: 'tarot-kart-anlamlari', daily: 'gunluk-tarot-karti', yesno: 'evet-hayir-tarot', spreads: 'tarot-acilimlari', support: 'destek' },
-  es: { cards: 'significado-cartas-tarot', daily: 'carta-del-dia', yesno: 'tarot-si-o-no', spreads: 'tiradas-de-tarot', support: 'soporte' },
-  fr: { cards: 'signification-cartes-tarot', daily: 'carte-du-jour', yesno: 'tarot-oui-ou-non', spreads: 'tirages-de-tarot', support: 'assistance' },
-  de: { cards: 'tarotkarten-bedeutung', daily: 'tageskarte', yesno: 'ja-nein-tarot', spreads: 'tarot-legesysteme', support: 'hilfe' },
-  it: { cards: 'significato-carte-tarocchi', daily: 'carta-del-giorno', yesno: 'tarocchi-si-o-no', spreads: 'stese-tarocchi', support: 'assistenza' },
-  pt: { cards: 'significado-cartas-tarot', daily: 'carta-do-dia', yesno: 'tarot-sim-ou-nao', spreads: 'tiragens-de-tarot', support: 'suporte' },
-  az: { cards: 'tarot-kartlarinin-menalari', daily: 'gunun-karti', yesno: 'beli-xeyr-tarot', spreads: 'tarot-acilislari', support: 'destek' },
+  tr: { cards: 'tarot-kart-anlamlari', daily: 'gunluk-tarot-karti', yesno: 'evet-hayir-tarot', reading: 'uc-kart-tarot-acilimi', spreads: 'tarot-acilimlari', support: 'destek' },
+  es: { cards: 'significado-cartas-tarot', daily: 'carta-del-dia', yesno: 'tarot-si-o-no', reading: 'tirada-tarot-tres-cartas', spreads: 'tiradas-de-tarot', support: 'soporte' },
+  fr: { cards: 'signification-cartes-tarot', daily: 'carte-du-jour', yesno: 'tarot-oui-ou-non', reading: 'tirage-tarot-3-cartes', spreads: 'tirages-de-tarot', support: 'assistance' },
+  de: { cards: 'tarotkarten-bedeutung', daily: 'tageskarte', yesno: 'ja-nein-tarot', reading: 'tarot-drei-karten', spreads: 'tarot-legesysteme', support: 'hilfe' },
+  it: { cards: 'significato-carte-tarocchi', daily: 'carta-del-giorno', yesno: 'tarocchi-si-o-no', reading: 'tarocchi-tre-carte', spreads: 'stese-tarocchi', support: 'assistenza' },
+  pt: { cards: 'significado-cartas-tarot', daily: 'carta-do-dia', yesno: 'tarot-sim-ou-nao', reading: 'tarot-tres-cartas', spreads: 'tiragens-de-tarot', support: 'suporte' },
+  az: { cards: 'tarot-kartlarinin-menalari', daily: 'gunun-karti', yesno: 'beli-xeyr-tarot', reading: 'uc-kart-tarot-acilisi', spreads: 'tarot-acilislari', support: 'destek' },
 };
 
 /** Sayfanın adresi. İngilizce ana sayfa ve /support kök adreste kalır: mağazalar bu adresi kullanıyor. */

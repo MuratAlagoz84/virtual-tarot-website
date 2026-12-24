@@ -1,0 +1,79 @@
+---
+// Üç kartlık açılım. Tamamı tarayıcıda çalışır: hiçbir API çağrılmaz, soru ve kartlar kaydedilmez.
+import StoreButtons from './StoreButtons.astro';
+import { t, type Lang } from '../lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const r = s.reading;
+const strings = { up: s.ui.upright, rev: s.ui.reversed, more: s.ui.readCard, lesson: s.ui.lesson, hints: r.hints, revTopic: r.revTopic, groups: Object.fromEntries(Object.entries(s.groups).map(([k, v]: any) => [k, v[1]])) };
+---
+<section class="draw read3" data-read3 data-lang={lang} data-s={JSON.stringify(strings)}>
+  <fieldset class="topics"><legend>{r.topicH}</legend>
+    {['t', 'l', 'w'].map((k, i) => <label><input type="radio" name="topic" value={k} checked={i === 0} /><span>{r.topics[i]}</span></label>)}
+  </fieldset>
+  <p data-hint>{r.pick}</p>
+  <ol class="three">
+    {r.pos.map((p: string, i: number) => (
+      <li><strong id={`pos${i}`}>{p}</strong><button type="button" class="back" data-card aria-labelledby={`pos${i}`}><span aria-hidden="true">✦</span></button><a data-face hidden><img alt="" width="385" height="660" /><span></span></a></li>
+    ))}
+  </ol>
+  <div data-out hidden>
+    <div data-texts aria-live="polite">{r.pos.map((p: string) => <div data-text hidden><h2><small>{p}</small> <span></span></h2><p class="kw"></p><p></p><p data-topic hidden></p><p></p><p><a class="more">{s.ui.readCard}</a></p></div>)}</div>
+    <div data-sum hidden>
+      <h2>{r.togetherH}</h2><ul></ul><p>{r.sentence}</p>
+      <div class="after"><p><strong>{s.daily.after}</strong></p><StoreButtons lang={lang} page="reading_result" /></div>
+      <button type="button" class="btn ghost" data-again>{r.again}</button>
+    </div>
+  </div>
+</section>
+<script>
+  type C = { n: string; u: string; i: string; g: string; k: string[]; t: string[]; s: string[]; l: string; w: string };
+  for (const el of document.querySelectorAll<HTMLElement>('[data-read3]')) {
+    const S = JSON.parse(el.dataset.s!);
+    const $ = <T extends HTMLElement>(q: string, root: ParentNode = el) => root.querySelector<T>(q)!;
+    const all = <T extends HTMLElement>(q: string) => [...el.querySelectorAll<T>(q)];
+    const backs = all('[data-card]'), faces = all<HTMLAnchorElement>('[data-face]'), texts = all('[data-text]');
+    let data: Promise<C[]> | undefined;
+    const load = () => (data ??= fetch(`/data/reading/${el.dataset.lang}.json`).then((x) => { if (!x.ok) throw new Error(String(x.status)); return x.json(); }).catch((e) => { data = undefined; throw e; }));
+    const rnd = (n: number) => { const a = new Uint32Array(1); const max = Math.floor(2 ** 32 / n) * n; do crypto.getRandomValues(a); while (a[0] >= max); return a[0] % n; };
+    const deal = () => { const ids: number[] = []; while (ids.length < 3) { const x = rnd(78); if (!ids.includes(x)) ids.push(x); } return ids.map((id) => ({ id, rev: rnd(10) < 3 ? 1 : 0 })); };
+    let hand = deal(), open = [false, false, false], round = 0;
+    const topic = () => $<HTMLInputElement>('input[name=topic]:checked').value as 't' | 'l' | 'w';
+    const write = (i: number, c: C) => {
+      const { rev } = hand[i], p = texts[i].querySelectorAll('p'), k = topic();
+      $('h2 span', texts[i]).textContent = `${c.n} (${rev ? S.rev : S.up})`;
+      p[0].textContent = c.k[rev]; p[1].textContent = k === 't' || rev ? c.t[rev] : c[k];
+      // Aşk ve iş metinleri kartın düz hâlini anlatır; ters gelirse önce ters anlam, sonra açıklamayla konu metni.
+      p[2].hidden = !(rev && k !== 't'); p[2].textContent = p[2].hidden ? '' : `${S.revTopic} ${c[k as 'l' | 'w']}`;
+      p[3].textContent = `${S.lesson}: ${c.s[rev]}`;
+      $<HTMLAnchorElement>('a.more', texts[i]).href = c.u;
+    };
+    const summary = (cs: C[]) => {
+      const major = cs.filter((c) => c.g === 'major').length, rev = hand.filter((h) => h.rev).length;
+      const suit = ['wands', 'cups', 'swords', 'pentacles'].find((g) => cs.filter((c) => c.g === g).length > 1);
+      const lines = [major > 1 && S.hints.major, major === 0 && S.hints.minor, suit && `${S.hints.suit} ${S.groups[suit]}`, rev > 1 && S.hints.rev, rev === 0 && S.hints.up].filter(Boolean) as string[];
+      $('[data-sum] ul').replaceChildren(...lines.map((x) => Object.assign(document.createElement('li'), { textContent: x })));
+      $('[data-sum] ul').hidden = !lines.length;
+    };
+    const reveal = async (i: number) => {
+      const at = round, d = await load();
+      if (at !== round || open[i]) return;
+      open[i] = true;
+      const c = d[hand[i].id], im = $<HTMLImageElement>('img', faces[i]);
+      im.src = c.i; im.classList.toggle('rev', !!hand[i].rev); faces[i].href = c.u; $('span', faces[i]).textContent = c.n;
+      const had = document.activeElement === backs[i];
+      backs[i].hidden = true; faces[i].hidden = false; if (had) faces[i].focus({ preventScroll: true });
+      write(i, c); texts[i].hidden = false; $('[data-out]').hidden = false; $('[data-hint]').hidden = open.every(Boolean);
+      if (open.every(Boolean)) { summary(hand.map((h) => d[h.id])); $('[data-sum]').hidden = false; }
+    };
+    backs.forEach((b, i) => { b.addEventListener('click', () => reveal(i).catch(() => {})); b.addEventListener('pointerenter', () => { load().catch(() => {}); }, { once: true }); });
+    all('input[name=topic]').forEach((x) => x.addEventListener('change', () => load().then((d) => open.forEach((o, i) => o && write(i, d[hand[i].id]))).catch(() => {})));
+    $('[data-again]').addEventListener('click', () => {
+      round++; hand = deal(); open = [false, false, false];
+      faces.forEach((f) => (f.hidden = true)); texts.forEach((x) => (x.hidden = true)); backs.forEach((b) => (b.hidden = false));
+      $('[data-out]').hidden = true; $('[data-sum]').hidden = true; $('[data-hint]').hidden = false;
+      el.scrollIntoView({ block: 'start' }); backs[0].focus({ preventScroll: true });
+    });
+  }
+</script>
