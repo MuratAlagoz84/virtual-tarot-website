@@ -14,6 +14,8 @@ const icon = await sharp(`${app}/store_assets/play/yedek/cur_icon.png`).resize(5
 await sharp(icon).resize(180).png().toFile('public/apple-touch-icon.png');
 await sharp(icon).resize(192).png().toFile(`${out}/icon.png`);
 await sharp(icon).resize(96).png({ palette: true }).toFile('public/favicon.png');
+// Google ve tarayıcılar ikonu adresine göre saklar: görsel değişirse adını da değiştirin.
+for (const size of [48, 192]) await sharp(icon).resize(size).png().toFile(`public/virtual-tarot-icon-${size}.png`);
 // .ico: tek 48x48 PNG içeren en basit kapsayıcı.
 const ico = await sharp(icon).resize(48).png({ palette: true }).toBuffer();
 const head = Buffer.alloc(22);
