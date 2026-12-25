@@ -31,3 +31,7 @@ Astro ile üretilen statik site, Vercel'de yayınlanır. Amacı arama trafiğini
 **Kart adı değişirse** adres de değişir: eski adres için `vercel.json` içine yönlendirme ekleyin.
 
 **Değiştirmeyin:** `/support`, `/privacy-policy`, `/terms-of-use` adresleri. Mağazalar ve uygulama bunları kullanıyor.
+
+## Uygulamada henüz olmayan diller
+
+`src/lib/site.ts` içindeki `SOON` listesi (pl, ro, cs, da, th) sitede olup mağazadaki uygulamada henüz olmayan dilleri tutar. Uygulama bu dillerle yayınlanınca: listeyi boşaltın, bu dillerin ekran görüntülerini `build-images.mjs` içine ekleyin ve bütün `src/i18n/site/*.json` dosyalarında "15 dil" cevabını 20 yapın.

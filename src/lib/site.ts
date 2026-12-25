@@ -10,12 +10,16 @@ const APPLE_PT = '120624347';
 export const CONTENT_DATE = '2026-12-23';
 /** Üç kart sayfasının tarihi (sonradan eklendi). */
 export const READING_DATE = '2026-12-24';
+/** Beş yeni dilin yayın tarihi; diğer diller CONTENT_DATE kullanır. */
+export const contentDate = (l: string) => (/^(pl|ro|cs|da|th)$/.test(l) && CONTENT_DATE < '2026-12-25' ? '2026-12-25' : CONTENT_DATE);
 
-export const LANGS = ['en', 'tr', 'es', 'fr', 'de', 'it', 'pt', 'ru', 'ja', 'zh', 'ko', 'ar', 'he', 'hi', 'az'] as const;
+export const LANGS = ['en', 'tr', 'es', 'fr', 'de', 'it', 'pt', 'ru', 'ja', 'zh', 'ko', 'ar', 'he', 'hi', 'az', 'pl', 'ro', 'cs', 'da', 'th'] as const;
 export type Lang = (typeof LANGS)[number];
+/** Mağazadaki uygulamada henüz olmayan diller. Uygulama bu dillerle yayınlanınca boşaltın: ekran görüntüsünü ve anasayfadaki "hangi diller" cevabını da güncelleyin. */
+export const SOON = new Set<string>(['pl', 'ro', 'cs', 'da', 'th']);
 export const RTL = new Set<string>(['ar', 'he']);
 export const HREFLANG: Record<string, string> = { zh: 'zh-Hans' };
-const LOCALE: Record<Lang, string> = { en: 'en_US', tr: 'tr_TR', es: 'es_ES', fr: 'fr_FR', de: 'de_DE', it: 'it_IT', pt: 'pt_BR', ru: 'ru_RU', ja: 'ja_JP', zh: 'zh_CN', ko: 'ko_KR', ar: 'ar_AR', he: 'he_IL', hi: 'hi_IN', az: 'az_AZ' };
+const LOCALE: Record<Lang, string> = { en: 'en_US', tr: 'tr_TR', es: 'es_ES', fr: 'fr_FR', de: 'de_DE', it: 'it_IT', pt: 'pt_BR', ru: 'ru_RU', ja: 'ja_JP', zh: 'zh_CN', ko: 'ko_KR', ar: 'ar_AR', he: 'he_IL', hi: 'hi_IN', az: 'az_AZ', pl: 'pl_PL', ro: 'ro_RO', cs: 'cs_CZ', da: 'da_DK', th: 'th_TH' };
 export const ogLocale = (l: Lang) => LOCALE[l];
 
 type Side = { text: string; day: string; keywords: string; yesno: string; affirmation: string; lesson: string; symbolism: string; colors: string; mythology: string; history?: string; meditation: string; chakra: string };
@@ -36,6 +40,10 @@ const SEG: Partial<Record<Lang, typeof EN>> = {
   it: { cards: 'significato-carte-tarocchi', daily: 'carta-del-giorno', yesno: 'tarocchi-si-o-no', reading: 'tarocchi-tre-carte', spreads: 'stese-tarocchi', support: 'assistenza' },
   pt: { cards: 'significado-cartas-tarot', daily: 'carta-do-dia', yesno: 'tarot-sim-ou-nao', reading: 'tarot-tres-cartas', spreads: 'tiragens-de-tarot', support: 'suporte' },
   az: { cards: 'tarot-kartlarinin-menalari', daily: 'gunun-karti', yesno: 'beli-xeyr-tarot', reading: 'uc-kart-tarot-acilisi', spreads: 'tarot-acilislari', support: 'destek' },
+  pl: { cards: 'znaczenie-kart-tarota', daily: 'karta-dnia', yesno: 'tarot-tak-nie', reading: 'tarot-trzy-karty', spreads: 'rozklady-tarota', support: 'pomoc' },
+  ro: { cards: 'semnificatie-carti-tarot', daily: 'cartea-zilei', yesno: 'tarot-da-sau-nu', reading: 'tarot-trei-carti', spreads: 'etalari-tarot', support: 'asistenta' },
+  cs: { cards: 'vyznam-tarotovych-karet', daily: 'karta-dne', yesno: 'tarot-ano-ne', reading: 'tarot-tri-karty', spreads: 'tarotove-vyklady', support: 'podpora' },
+  da: { cards: 'tarotkort-betydning', daily: 'dagens-tarotkort', yesno: 'tarot-ja-nej', reading: 'tarot-tre-kort', spreads: 'tarot-oplaeg', support: 'hjaelp' },
 };
 
 /** Sayfanın adresi. İngilizce ana sayfa ve /support kök adreste kalır: mağazalar bu adresi kullanıyor. */
@@ -59,8 +67,8 @@ export const POPULAR = [0, 13, 16, 17, 6, 18, 10, 19, 15, 1, 36, 52];
 const slugs = () => cards('en');
 export const img = (id: number, small = false) => `/images/cards/${slugs()[id].slug}${small ? '-s' : ''}.webp`;
 export const og = (id?: number) => `${SITE}/images/og/${id === undefined ? 'default' : slugs()[id].slug}.jpg`;
-/** Uygulamanın Azerice ekran görüntüsü yok, en yakın dil Türkçe. */
-export const shot = (l: Lang, n: number) => `/images/app/${l === 'az' ? 'tr' : l}-${n}.webp`;
+/** Uygulamanın Azerice ekran görüntüsü yok, en yakın dil Türkçe. SOON dilleri İngilizce görüntü kullanır. */
+export const shot = (l: Lang, n: number) => `/images/app/${l === 'az' ? 'tr' : SOON.has(l) ? 'en' : l}-${n}.webp`;
 
 /** App Store Connect, indirmeleri `ct` kampanyasıyla gösterir. Kampanya en az 5 indirme alınca görünür; o yüzden yalnız dile göre ayrılır. */
 export const appStore = (l?: string) => l ? `https://apps.apple.com/app/apple-store/id${APP_STORE_ID}?pt=${APPLE_PT}&ct=site_${l}&mt=8` : `https://apps.apple.com/app/id${APP_STORE_ID}`;

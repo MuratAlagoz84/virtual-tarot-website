@@ -15,7 +15,9 @@ C = [4,5,6,7,8,9,11,13,14,15,17,18]
 def day(m, d):
     if lang in ('ja', 'zh'): return f'{m}月{d}日'
     if lang == 'ko': return f'{m}월 {d}일'
-    return f'{d:02}.{m:02}' if lang in ('de', 'ru', 'az', 'he') else f'{d:02}/{m:02}'
+    if lang == 'cs': return f'{d}. {m}.'
+    if lang == 'da': return f'{d}.{m}.'
+    return f'{d:02}.{m:02}' if lang in ('de', 'ru', 'az', 'he', 'pl', 'ro') else f'{d:02}/{m:02}'
 def table(head, rows): return '\n'.join('| ' + ' | '.join(r) + ' |' for r in [head, ['---'] * len(head), *rows])
 def expand(body):
     out, L = [], body.split('\n'); i = 0

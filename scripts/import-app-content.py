@@ -4,7 +4,7 @@
 Kullanım: python3 scripts/import-app-content.py [tarot repo yolu]
 
 Uygulamadaki eski uzun yorumlar biddytarot.com metniyle aynıydı; kart metinleri
-Aralık 2026'da 15 dilde özgün olarak yeniden yazıldı. Uygulamanın daha eski bir
+Aralık 2026'da bütün dillerde özgün olarak yeniden yazıldı. Uygulamanın daha eski bir
 sürümünden aktarmayın. Metin hatası bulursanız burada değil uygulamada düzeltin.
 Tek istisna tr-duzeltmeler.json: "Kartın dersi" satırlarının "siz" hâli ve özgün anahtar kelimeler.
 Uygulama da aynı metinlere geçince dosya zararsızca etkisiz kalır.
@@ -34,13 +34,19 @@ AKA = {
     'az': {9: 'Ermiş', 10: 'Taleh Təkəri'},
     'hi': {16: 'टॉवर'},
     'ja': {6: '恋人'},
+    'pl': {1: 'Magik', 2: 'Kapłanka', 5: 'Kapłan', 8: 'Moc', 20: 'Sąd'},
+    'ro': {1: 'Magul', 5: 'Marele Preot', 9: 'Pustnicul', 14: 'Temperanța'},
+    'cs': {1: 'Kouzelník', 2: 'Papežka', 5: 'Hierofant', 20: 'Poslední soud'},
+    'da': {5: 'Hierofanten'},
+    'th': {0: 'คนโง่', 10: 'วงล้อแห่งโชคชะตา'},
 }
 # Türkçede uygulama metni → sitedeki hâli (sayfanın geri kalanı "siz" diyor)
 TR_FIX = json.load(open(os.path.dirname(os.path.abspath(__file__)) + '/tr-duzeltmeler.json', encoding='utf8'))
-NONLATIN = {'ar', 'he', 'hi', 'ja', 'ko', 'ru', 'zh'}
+NONLATIN = {'ar', 'he', 'hi', 'ja', 'ko', 'ru', 'th', 'zh'}
 
 def slugify(s):
     s = s.replace('ı', 'i').replace('İ', 'i').replace('ə', 'e').replace('Ə', 'e').replace('ß', 'ss').replace('œ', 'oe')
+    for a, b in (('ł', 'l'), ('Ł', 'l'), ('ø', 'oe'), ('Ø', 'oe'), ('æ', 'ae'), ('Æ', 'ae'), ('å', 'aa'), ('Å', 'aa')): s = s.replace(a, b)
     s = unicodedata.normalize('NFKD', s.lower()).encode('ascii', 'ignore').decode()
     return re.sub(r'[^a-z0-9]+', '-', re.sub(r"'", '-', s)).strip('-')
 

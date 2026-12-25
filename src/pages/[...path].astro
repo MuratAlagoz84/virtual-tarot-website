@@ -8,7 +8,7 @@ import Draw from '../components/Draw.astro';
 import Reading from '../components/Reading.astro';
 import StoreButtons from '../components/StoreButtons.astro';
 import { byKeys, postsForCard } from '../lib/blog';
-import { APP_STORE_ID, BLOG, CONTENT_DATE, DELETION_URL, EMAIL, GROUPS, LANGS, POPULAR, SITE, abs, alternates, appStore, cards, fill, groupOf, img, og, path, shot, t, type Lang, type PageType } from '../lib/site';
+import { APP_STORE_ID, BLOG, DELETION_URL, EMAIL, GROUPS, LANGS, POPULAR, SITE, SOON, abs, alternates, appStore, cards, contentDate, fill, groupOf, img, og, path, shot, t, type Lang, type PageType } from '../lib/site';
 
 export function getStaticPaths() {
   const out: any[] = [];
@@ -44,12 +44,12 @@ if (crumbs.length > 1) jsonld.push({ ...ctx, '@type': 'BreadcrumbList', itemList
 if (type === 'home') {
   jsonld.push(
     { ...ctx, '@type': 'WebSite', name: 'Virtual Tarot', url: `${SITE}/`, inLanguage: lang, publisher: { '@id': `${SITE}/#org` } },
-    { ...ctx, '@type': 'MobileApplication', name: 'Virtual Tarot', description, operatingSystem: 'iOS, Android', applicationCategory: 'LifestyleApplication', image: `${SITE}/images/icon.png`, screenshot: SITE + shot(lang, 1), inLanguage: [...LANGS], installUrl: appStore(), offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': `${SITE}/#org` } },
+    { ...ctx, '@type': 'MobileApplication', name: 'Virtual Tarot', description, operatingSystem: 'iOS, Android', applicationCategory: 'LifestyleApplication', image: `${SITE}/images/icon.png`, screenshot: SITE + shot(lang, 1), inLanguage: LANGS.filter((l) => !SOON.has(l)), installUrl: appStore(), offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': `${SITE}/#org` } },
     { ...ctx, '@type': 'FAQPage', mainEntity: s.home.faq.map(([q, a]: string[]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   );
 }
 if (type === 'reading') jsonld.push({ ...ctx, '@type': 'FAQPage', mainEntity: s.reading.faq.map(([q, a]: string[]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
-if (c) jsonld.push({ ...ctx, '@type': 'Article', headline: title, description, image: og(c.id), inLanguage: lang, datePublished: CONTENT_DATE, dateModified: CONTENT_DATE, mainEntityOfPage: url, author: { '@id': `${SITE}/#org` }, publisher: { '@id': `${SITE}/#org` } });
+if (c) jsonld.push({ ...ctx, '@type': 'Article', headline: title, description, image: og(c.id), inLanguage: lang, datePublished: contentDate(lang), dateModified: contentDate(lang), mainEntityOfPage: url, author: { '@id': `${SITE}/#org` }, publisher: { '@id': `${SITE}/#org` } });
 if (type === 'cards' && !c) jsonld.push({ ...ctx, '@type': 'ItemList', numberOfItems: 78, itemListElement: all.map((x) => ({ '@type': 'ListItem', position: x.id + 1, name: x.name, url: abs(path(lang, 'cards', x.id)) })) });
 
 const facts = c && ([

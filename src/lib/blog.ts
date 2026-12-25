@@ -9,6 +9,7 @@ const files = import.meta.glob('../content-blog/*/*.md', { eager: true }) as Rec
 
 const minutes = (html: string, lang: string) => {
   const text = html.replace(/<[^>]+>/g, ' ');
+  if (lang === 'th') return Math.max(2, Math.round(text.replace(/\s/g, '').length / 900)); // Taycada kelimeler bitişik yazılır
   return Math.max(2, Math.round(/^(ja|zh|ko)$/.test(lang) ? text.replace(/\s/g, '').length / 500 : text.split(/\s+/).length / 200));
 };
 const raw = await Promise.all(Object.entries(files).map(async ([file, m]) => {
