@@ -1,6 +1,6 @@
 ---
 import '../styles.css';
-import { APP_STORE_ID, BLOG, HREFLANG, LANGS, PRIVACY, RTL, SITE, abs, appStore, ogLocale, og, path, playStore, t, type Alt, type Lang, type PageType } from '../lib/site';
+import { APP_STORE_ID, BLOG, HREFLANG, LANGS, PRIVACY, RTL, SITE, TERMS, abs, appStore, ogLocale, og, path, playStore, t, type Alt, type Lang, type PageType } from '../lib/site';
 
 export interface Props {
   title: string;
@@ -78,7 +78,7 @@ const ld = [
         {BLOG[lang] && <li><a href={BLOG[lang]}>{s.nav.blog}</a></li>}
         <li><a href={path(lang, 'support')}>{s.nav.support}</a></li>
         <li><a href={PRIVACY(lang)}>{s.ui.privacy}</a></li>
-        <li><a href="/terms-of-use/">{s.ui.terms}</a></li>
+        <li><a href={TERMS(lang)}>{s.ui.terms}</a></li>
       </ul>
       <p>{s.ui.disclaimer}</p>
       <ul class="l">{langLinks.map((x) => <li><a href={x.href} hreflang={HREFLANG[x.l] ?? x.l} lang={HREFLANG[x.l] ?? x.l}>{x.name}</a></li>)}</ul>

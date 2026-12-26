@@ -80,3 +80,4 @@ export const BLOG = Object.fromEntries(LANGS.map((l) => [l, `/${l}/blog/`])) as 
 /** Markdown'a taşınmamış ilk başlangıç yazıları. */
 export const POSTS = { en: '/en/blog/what-is-tarot/', tr: '/tr/blog/tarot-nedir/' } as Partial<Record<Lang, string>>;
 export const PRIVACY = (l: Lang) => (l === 'tr' ? '/tr/privacy-policy/' : '/privacy-policy/');
+export const TERMS = (l: Lang) => (l === 'tr' ? '/tr/terms-of-use/' : '/terms-of-use/');

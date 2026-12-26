@@ -3,9 +3,10 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="Terms of Use – Virtual Tarot" description="Terms of Use for Virtual Tarot Application" lang="en">
+<Layout title="Terms of Use – Virtual Tarot" description="Terms of Use for Virtual Tarot Application" lang="en" alts={[{ lang: 'en', path: '/terms-of-use/' }, { lang: 'tr', path: '/tr/terms-of-use/' }]}>
   <main class="terms-content">
     <h1>Virtual Tarot – Terms of Use</h1>
+    <p class="lang-switch"><a href="/tr/terms-of-use/" lang="tr">Türkçe</a></p>
     
     <h2>IMPORTANT NOTICE: USER ACKNOWLEDGEMENT AND ASSUMPTION OF RISK</h2>
     <p>BY USING THIS APPLICATION ("APPLICATION"), YOU IRREVOCABLY ACKNOWLEDGE, REPRESENT, AND AGREE TO THE FOLLOWING:</p>
@@ -70,8 +71,15 @@ import Layout from '../layouts/Layout.astro';
     
     .terms-content h1 {
       text-align: center;
-      margin-bottom: 2rem;
+      margin-bottom: 1rem;
       color: var(--primary-color);
+    }
+    
+    .lang-switch {
+      text-align: center;
+      font-style: italic;
+      color: #666;
+      margin-bottom: 2rem;
     }
     
     .terms-content h2 {
